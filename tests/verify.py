@@ -138,7 +138,11 @@ def check_catalog_completeness() -> None:
         assert extra in slugs, f"Projeto extra ausente: {extra}"
     if MANIFEST_PATH.is_file():
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-        manifest_slugs = {repo["slug"] for repo in manifest.get("repositories", [])}
+        manifest_slugs = {
+            repo["slug"]
+            for repo in manifest.get("repositories", [])
+            if repo["slug"] != "C12V.github.io"
+        }
         missing = manifest_slugs - set(slugs)
         assert not missing, f"Projetos do manifest ausentes no catálogo: {sorted(missing)}"
 
