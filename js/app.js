@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  const SVG_NS = "http://www.w3.org/2000/svg";
   const THEME_KEY = "c12v-theme";
   const catalog = window.PORTFOLIO_CATALOG;
   if (!catalog || !Array.isArray(catalog.projects)) {
@@ -16,14 +15,12 @@
 
   const els = {
     themeToggle: document.getElementById("theme-toggle"),
-    themeIcon: document.getElementById("theme-icon"),
     themeLabel: document.getElementById("theme-label"),
     statTotal: document.getElementById("stat-total"),
     statLive: document.getElementById("stat-live"),
     statLangs: document.getElementById("stat-langs"),
     statVercel: document.getElementById("stat-vercel"),
     featuredGrid: document.getElementById("featured-grid"),
-    searchIcon: document.getElementById("search-icon"),
     searchInput: document.getElementById("search-input"),
     clearSearch: document.getElementById("clear-search"),
     liveOnlyToggle: document.getElementById("live-only-toggle"),
@@ -34,61 +31,8 @@
     resetFilters: document.getElementById("reset-filters")
   };
 
-  function createSvg(paths, size) {
-    const svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("width", String(size || 15));
-    svg.setAttribute("height", String(size || 15));
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("fill", "none");
-    svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "2");
-    svg.setAttribute("stroke-linecap", "round");
-    svg.setAttribute("stroke-linejoin", "round");
-    svg.setAttribute("aria-hidden", "true");
-
-    paths.forEach(function (spec) {
-      const node = document.createElementNS(SVG_NS, spec.tag);
-      Object.keys(spec.attrs).forEach(function (key) {
-        node.setAttribute(key, spec.attrs[key]);
-      });
-      svg.appendChild(node);
-    });
-    return svg;
-  }
-
-  function buildMoonIcon() {
-    return createSvg([
-      { tag: "path", attrs: { d: "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" } }
-    ], 15);
-  }
-
-  function buildSunIcon() {
-    return createSvg([
-      { tag: "circle", attrs: { cx: "12", cy: "12", r: "4" } },
-      { tag: "path", attrs: { d: "M12 2v2" } },
-      { tag: "path", attrs: { d: "M12 20v2" } },
-      { tag: "path", attrs: { d: "m4.93 4.93 1.41 1.41" } },
-      { tag: "path", attrs: { d: "m17.66 17.66 1.41 1.41" } },
-      { tag: "path", attrs: { d: "M2 12h2" } },
-      { tag: "path", attrs: { d: "M20 12h2" } },
-      { tag: "path", attrs: { d: "m6.34 17.66-1.41 1.41" } },
-      { tag: "path", attrs: { d: "m19.07 4.93-1.41 1.41" } }
-    ], 15);
-  }
-
-  function buildSearchIcon() {
-    return createSvg([
-      { tag: "circle", attrs: { cx: "11", cy: "11", r: "8" } },
-      { tag: "path", attrs: { d: "m21 21-4.3-4.3" } }
-    ], 15);
-  }
-
-  function buildExternalIcon() {
-    return createSvg([
-      { tag: "path", attrs: { d: "M15 3h6v6" } },
-      { tag: "path", attrs: { d: "M10 14 21 3" } },
-      { tag: "path", attrs: { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" } }
-    ], 13);
+  function padIndex(n) {
+    return n < 10 ? "0" + String(n) : String(n);
   }
 
   function normalizeText(value) {
@@ -123,7 +67,6 @@
     document.documentElement.setAttribute("data-theme", theme);
     els.themeToggle.setAttribute("aria-pressed", String(isDark));
     els.themeLabel.textContent = isDark ? "Claro" : "Escuro";
-    els.themeIcon.replaceChildren(isDark ? buildSunIcon() : buildMoonIcon());
   }
 
   function initTheme() {
@@ -156,108 +99,81 @@
     els.statVercel.textContent = String(vercelCount);
   }
 
-  function buildBadge(text, className) {
-    const span = document.createElement("span");
-    span.className = "badge " + className;
-    span.textContent = text;
-    return span;
+  function createExternalLink(href, label, isPrimary) {
+    const a = document.createElement("a");
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = label;
+    if (isPrimary) {
+      a.className = "link-primary";
+    }
+    return a;
   }
 
-  function applyTopicFilter(topic) {
-    state.query = topic;
-    els.searchInput.value = topic;
-    els.clearSearch.hidden = false;
-    renderCatalog();
-    const section = document.getElementById("catalogo");
-    if (section && section.scrollIntoView) {
-      section.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
+  function buildFeaturedItem(project, idx) {
+    const li = document.createElement("li");
+    li.className = "featured-item";
 
-  function buildProjectCard(project, isFeatured) {
-    const article = document.createElement("article");
-    article.className = isFeatured ? "project-card featured-card" : "project-card";
+    const meta = document.createElement("div");
+    meta.className = "featured-meta";
 
-    const top = document.createElement("div");
-    top.className = "card-top";
+    const metaLeft = document.createElement("span");
+    metaLeft.className = "featured-meta-left";
 
-    const badges = document.createElement("div");
-    badges.className = "badge-group";
-    badges.appendChild(buildBadge(project.language, "badge-" + project.stack));
-    if (project.vercelReady) {
-      badges.appendChild(buildBadge("Vercel", "badge-vercel"));
-    }
-    top.appendChild(badges);
+    const num = document.createElement("span");
+    num.className = "item-num";
+    num.textContent = padIndex(idx + 1);
+
+    const lang = document.createElement("span");
+    lang.textContent = project.language;
+
+    metaLeft.appendChild(num);
+    metaLeft.appendChild(lang);
+    meta.appendChild(metaLeft);
 
     if (project.githubPages) {
-      top.appendChild(buildBadge("Ao vivo", "badge-live"));
+      const live = document.createElement("span");
+      live.className = "live-flag";
+      live.textContent = "Ao vivo";
+      meta.appendChild(live);
     }
 
     const title = document.createElement("h3");
-    title.className = "card-title";
+    title.className = "featured-title";
     title.textContent = project.title;
 
     const slug = document.createElement("p");
-    slug.className = "card-slug";
+    slug.className = "featured-slug";
     slug.textContent = project.slug;
 
     const desc = document.createElement("p");
-    desc.className = "card-desc";
+    desc.className = "featured-desc";
     desc.textContent = project.description;
 
-    const topicsWrap = document.createElement("div");
-    topicsWrap.className = "topics-list";
-    project.topics.forEach(function (topic) {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "topic-chip";
-      chip.textContent = "#" + topic;
-      chip.setAttribute("aria-label", "Filtrar por tópico " + topic);
-      chip.addEventListener("click", function () {
-        applyTopicFilter(topic);
-      });
-      topicsWrap.appendChild(chip);
-    });
-
-    const actions = document.createElement("div");
-    actions.className = "card-actions";
+    const links = document.createElement("div");
+    links.className = "item-links";
 
     if (project.githubPages) {
-      const liveLink = document.createElement("a");
-      liveLink.className = "btn-link btn-primary";
-      liveLink.href = catalog.pagesBase + project.slug + "/";
-      liveLink.target = "_blank";
-      liveLink.rel = "noopener noreferrer";
-      liveLink.textContent = "Abrir App";
-      liveLink.appendChild(buildExternalIcon());
-      actions.appendChild(liveLink);
+      links.appendChild(createExternalLink(catalog.pagesBase + project.slug + "/", "Abrir app ↗", true));
     }
+    links.appendChild(createExternalLink(catalog.githubBase + project.slug, "Código ↗", !project.githubPages));
 
-    const repoLink = document.createElement("a");
-    repoLink.className = project.githubPages ? "btn-link btn-secondary" : "btn-link btn-primary";
-    repoLink.href = catalog.githubBase + project.slug;
-    repoLink.target = "_blank";
-    repoLink.rel = "noopener noreferrer";
-    repoLink.textContent = "GitHub";
-    repoLink.appendChild(buildExternalIcon());
-    actions.appendChild(repoLink);
+    li.appendChild(meta);
+    li.appendChild(title);
+    li.appendChild(slug);
+    li.appendChild(desc);
+    li.appendChild(links);
 
-    article.appendChild(top);
-    article.appendChild(title);
-    article.appendChild(slug);
-    article.appendChild(desc);
-    article.appendChild(topicsWrap);
-    article.appendChild(actions);
-
-    return article;
+    return li;
   }
 
   function renderFeatured() {
     const featured = catalog.projects.filter(function (p) { return p.featured; }).slice(0, 6);
-    const cards = featured.map(function (project) {
-      return buildProjectCard(project, true);
+    const items = featured.map(function (project, idx) {
+      return buildFeaturedItem(project, idx);
     });
-    els.featuredGrid.replaceChildren.apply(els.featuredGrid, cards);
+    els.featuredGrid.replaceChildren.apply(els.featuredGrid, items);
   }
 
   function countForCategory(categoryId) {
@@ -329,19 +245,73 @@
     return haystack.indexOf(normalizedQuery) !== -1;
   }
 
+  function buildLedgerRow(project, idx) {
+    const li = document.createElement("li");
+    li.className = "ledger-row";
+
+    const num = document.createElement("span");
+    num.className = "row-idx";
+    num.textContent = padIndex(idx + 1);
+
+    const nameWrap = document.createElement("div");
+    nameWrap.className = "row-name-wrap";
+
+    const title = document.createElement("p");
+    title.className = "row-title";
+    title.textContent = project.title;
+
+    const slug = document.createElement("span");
+    slug.className = "row-slug";
+    slug.textContent = project.slug;
+
+    nameWrap.appendChild(title);
+    nameWrap.appendChild(slug);
+
+    const desc = document.createElement("p");
+    desc.className = "row-desc";
+    desc.textContent = project.description;
+
+    const stack = document.createElement("span");
+    stack.className = "row-stack";
+    stack.textContent = project.language;
+
+    const links = document.createElement("div");
+    links.className = "row-links";
+
+    if (project.githubPages) {
+      links.appendChild(createExternalLink(catalog.pagesBase + project.slug + "/", "Demo ↗", true));
+    }
+    links.appendChild(createExternalLink(catalog.githubBase + project.slug, "Repo ↗", !project.githubPages));
+
+    li.appendChild(num);
+    li.appendChild(nameWrap);
+    li.appendChild(desc);
+    li.appendChild(stack);
+    li.appendChild(links);
+
+    return li;
+  }
+
+  function getOrderedProjects() {
+    const sota = catalog.projects.filter(function (p) { return p.category === "pesquisa-sota"; });
+    const rest = catalog.projects.filter(function (p) { return p.category !== "pesquisa-sota"; });
+    return sota.concat(rest);
+  }
+
   function renderCatalog() {
+    const ordered = getOrderedProjects();
     const normalizedQuery = normalizeText(state.query.trim());
-    const filtered = catalog.projects.filter(function (project) {
+    const filtered = ordered.filter(function (project) {
       return matchesFilters(project, normalizedQuery);
     });
 
-    const total = catalog.projects.length;
+    const total = ordered.length;
     if (filtered.length === total) {
       els.resultsCount.textContent = total + " projetos";
     } else if (filtered.length === 1) {
-      els.resultsCount.textContent = "1 de " + total + " projetos";
+      els.resultsCount.textContent = "1 de " + total;
     } else {
-      els.resultsCount.textContent = filtered.length + " de " + total + " projetos";
+      els.resultsCount.textContent = filtered.length + " de " + total;
     }
 
     if (filtered.length === 0) {
@@ -351,10 +321,10 @@
     }
 
     els.emptyState.hidden = true;
-    const cards = filtered.map(function (project) {
-      return buildProjectCard(project, false);
+    const rows = filtered.map(function (project, idx) {
+      return buildLedgerRow(project, idx);
     });
-    els.projectsGrid.replaceChildren.apply(els.projectsGrid, cards);
+    els.projectsGrid.replaceChildren.apply(els.projectsGrid, rows);
   }
 
   function resetAllFilters() {
@@ -369,8 +339,6 @@
   }
 
   function bindControls() {
-    els.searchIcon.replaceChildren(buildSearchIcon());
-
     els.searchInput.addEventListener("input", function (event) {
       state.query = event.target.value;
       els.clearSearch.hidden = state.query.length === 0;
@@ -392,6 +360,16 @@
     });
 
     els.resetFilters.addEventListener("click", resetAllFilters);
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "/" && document.activeElement !== els.searchInput) {
+        const tag = document.activeElement ? document.activeElement.tagName : "";
+        if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+          event.preventDefault();
+          els.searchInput.focus();
+        }
+      }
+    });
   }
 
   initTheme();
