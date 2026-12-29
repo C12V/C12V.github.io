@@ -3,125 +3,119 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfólio técnico de Carlos (C12V): sistemas em C++20, APIs e ferramentas CLI em Python, projetos Java/Spring e aplicações web offline-first.">
+  <meta name="description" content="Arquivo técnico de Carlos (C12V): sistemas em C++20, criptografia pós-quântica, verificação formal em Python e aplicações web offline-first.">
   <meta name="color-scheme" content="light dark">
-  <title>Carlos (C12V) — Portfólio de Engenharia de Software</title>
+  <title>Carlos (C12V) — Arquivo de Engenharia</title>
   <link rel="stylesheet" href="css/portal.css">
 </head>
 <body>
-  <a class="skip-link" href="#catalogo">Ir para o catálogo de projetos</a>
+  <a class="skip-link" href="#catalogo">Ir para o índice completo</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand-row">
-        <a class="brand" href="#topo" id="topo">
-          <span class="brand-mark" aria-hidden="true">C12V</span>
-          <span class="brand-text">c12v.github.io</span>
-        </a>
-        <div class="header-actions">
-          <a class="ghost-link" href="https://github.com/C12V" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro ou escuro" aria-pressed="false">
-            <span class="theme-icon" id="theme-icon" aria-hidden="true"></span>
-            <span class="theme-label" id="theme-label">Escuro</span>
-          </button>
-        </div>
+  <header class="masthead" id="topo">
+    <div class="wrap masthead-bar">
+      <a class="site-id" href="#topo">Carlos <span class="mono-muted">/ C12V</span></a>
+      <nav class="top-nav" aria-label="Navegação principal">
+        <a href="#selecao">Seleção</a>
+        <a href="#catalogo">Índice</a>
+        <a href="https://github.com/C12V" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Alternar tema claro ou escuro" aria-pressed="false">
+          <span id="theme-label">Escuro</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="wrap intro-band">
+      <div class="intro-main">
+        <h1>Sistemas, algoritmos e ferramentas feitas para rodar localmente.</h1>
+        <p class="intro-text">
+          Repositório pessoal de Carlos (<code>@C12V</code>). Motores em C++20 sem dependências externas,
+          criptografia pós-quântica e verificação estática em Python, e aplicações web estáticas auditadas para funcionar offline.
+        </p>
       </div>
-
-      <div class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">Engenharia de Software</p>
-          <h1>Carlos <span class="handle">(C12V)</span></h1>
-          <p class="lead">Sistemas e CLIs em C++20, ferramentas backend em Python e Java/Spring, e aplicações web offline-first sem dependências externas.</p>
-        </div>
-
-        <dl class="stats-grid" id="stats-grid" aria-label="Estatísticas do portfólio">
-          <div class="stat-card">
-            <dt>Projetos</dt>
+      <aside class="colophon" aria-label="Resumo do arquivo">
+        <dl class="colophon-list">
+          <div class="colophon-row">
+            <dt>Repositórios</dt>
             <dd id="stat-total">0</dd>
           </div>
-          <div class="stat-card">
-            <dt>Apps ao Vivo</dt>
+          <div class="colophon-row">
+            <dt>Apps no navegador</dt>
             <dd id="stat-live">0</dd>
           </div>
-          <div class="stat-card">
+          <div class="colophon-row">
             <dt>Linguagens</dt>
             <dd id="stat-langs">0</dd>
           </div>
-          <div class="stat-card">
-            <dt>Vercel Ready</dt>
+          <div class="colophon-row">
+            <dt>Prontos p/ Vercel</dt>
             <dd id="stat-vercel">0</dd>
           </div>
         </dl>
-      </div>
+      </aside>
     </div>
   </header>
 
-  <main class="container main-content">
-    <section class="featured-section" aria-labelledby="featured-heading">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">Seleção</p>
-          <h2 id="featured-heading">Destaques</h2>
-        </div>
-        <p class="section-note">Um recorte representativo de cada trilha do catálogo.</p>
+  <main class="wrap">
+    <section class="section-block" id="selecao" aria-labelledby="featured-heading">
+      <div class="section-header">
+        <h2 id="featured-heading">Trabalhos em Destaque</h2>
+        <span class="section-meta">Pesquisa aplicada, criptografia e ferramentas interativas</span>
       </div>
-      <div class="featured-grid" id="featured-grid"></div>
+      <ol class="featured-ledger" id="featured-grid"></ol>
     </section>
 
-    <section class="catalog-section" id="catalogo" aria-labelledby="catalog-heading">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">Catálogo Completo</p>
-          <h2 id="catalog-heading">Todos os Projetos</h2>
-        </div>
-        <p class="results-count" id="results-count" aria-live="polite"></p>
+    <section class="section-block" id="catalogo" aria-labelledby="catalog-heading">
+      <div class="section-header">
+        <h2 id="catalog-heading">Índice Completo</h2>
+        <span class="section-meta" id="results-count" aria-live="polite"></span>
       </div>
 
-      <div class="controls-panel" role="region" aria-label="Busca e filtros de projetos">
-        <div class="search-row">
-          <div class="search-wrap">
-            <span class="search-icon" id="search-icon" aria-hidden="true"></span>
-            <label class="sr-only" for="search-input">Buscar projetos</label>
+      <div class="index-controls" role="region" aria-label="Filtros do índice">
+        <div class="category-tabs" id="category-bar" role="group" aria-label="Filtrar por trilha"></div>
+
+        <div class="search-bar-row">
+          <div class="search-field">
+            <label class="sr-only" for="search-input">Filtrar projetos</label>
             <input
               type="search"
               id="search-input"
-              placeholder="Buscar por nome, descrição, stack ou tópico..."
+              placeholder="Filtrar por nome, stack, algoritmo ou tópico (atalho /)"
               autocomplete="off"
               spellcheck="false"
             >
-            <button type="button" class="clear-search" id="clear-search" hidden aria-label="Limpar busca">Limpar</button>
+            <button type="button" class="clear-btn" id="clear-search" hidden aria-label="Limpar filtro">Limpar</button>
           </div>
 
-          <button
-            type="button"
-            class="live-toggle"
-            id="live-only-toggle"
-            aria-pressed="false"
-          >
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>Apenas com Demo ao Vivo</span>
+          <button type="button" class="live-filter-btn" id="live-only-toggle" aria-pressed="false">
+            <span class="live-indicator" aria-hidden="true"></span>
+            <span>Somente com demo ao vivo</span>
           </button>
         </div>
-
-        <div class="category-bar" id="category-bar" role="group" aria-label="Filtrar por categoria"></div>
       </div>
 
-      <div class="projects-grid" id="projects-grid"></div>
+      <div class="ledger-head" aria-hidden="true">
+        <span>#</span>
+        <span>Projeto</span>
+        <span>Descrição</span>
+        <span>Stack</span>
+        <span class="align-right">Links</span>
+      </div>
+
+      <ol class="archive-ledger" id="projects-grid"></ol>
 
       <div class="empty-state" id="empty-state" hidden>
-        <h3>Nenhum projeto encontrado</h3>
-        <p>Tente remover um filtro ou buscar por outro termo, stack ou tópico.</p>
-        <button type="button" class="reset-btn" id="reset-filters">Mostrar todos os projetos</button>
+        <p>Nenhum projeto corresponde ao filtro atual.</p>
+        <button type="button" class="text-action" id="reset-filters">Mostrar todo o arquivo</button>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>Carlos (C12V) — Portfólio estático sob licença MIT.</p>
+    <div class="wrap footer-row">
+      <span>Carlos (C12V) — código aberto sob licença MIT.</span>
       <div class="footer-links">
         <a href="https://github.com/C12V" target="_blank" rel="noopener noreferrer">github.com/C12V</a>
-        <a href="#topo">Voltar ao topo</a>
+        <a href="#topo">Topo ↑</a>
       </div>
     </div>
   </footer>
