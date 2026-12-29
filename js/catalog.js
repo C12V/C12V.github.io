@@ -7,6 +7,7 @@
 
   const CATEGORIES = Object.freeze([
     { id: "todos", label: "Todos" },
+    { id: "pesquisa-sota", label: "Pesquisa & SOTA" },
     { id: "uso-diario", label: "Uso Diário" },
     { id: "cpp20-sistemas", label: "C++20 / Sistemas" },
     { id: "python-backend", label: "Python & Backend" },
@@ -25,7 +26,7 @@
       tier: "high",
       githubPages: false,
       vercelReady: false,
-      featured: true,
+      featured: false,
       description: "CLI de backup incremental com deduplicação por Content-Defined Chunking (FastCDC), SHA-256 e verificação de integridade.",
       topics: ["cpp20", "deduplication", "fastcdc", "backup-cli", "sha256"]
     },
@@ -179,7 +180,7 @@
       tier: "medium",
       githubPages: false,
       vercelReady: false,
-      featured: true,
+      featured: false,
       description: "Auditor de arquitetura Python via AST que detecta ciclos de import (Tarjan), mede acoplamento Ca/Ce e valida regras de camadas.",
       topics: ["python", "architecture", "static-analysis", "ast", "tarjan"]
     },
@@ -291,7 +292,7 @@
       tier: "medium",
       githubPages: true,
       vercelReady: true,
-      featured: true,
+      featured: false,
       description: "Visualizador interativo em SVG de planos EXPLAIN (PostgreSQL JSON e SQLite) com diagnóstico de gargalos e comparação.",
       topics: ["javascript", "sql", "postgresql", "sqlite", "query-performance"]
     },
@@ -319,7 +320,7 @@
       tier: "medium",
       githubPages: true,
       vercelReady: true,
-      featured: true,
+      featured: false,
       description: "Visualizador interativo de algoritmos clássicos de Pathfinding (A*, Dijkstra, BFS, DFS) e Ordenação em Canvas 2D com pseudocódigo sincronizado.",
       topics: ["javascript", "algorithms", "pathfinding", "sorting", "canvas-2d", "education"]
     },
@@ -500,8 +501,8 @@
       audience: "public",
       tier: "medium",
       githubPages: true,
-      vercelReady: false,
-      featured: true,
+      vercelReady: true,
+      featured: false,
       description: "Gestor de finanças pessoais offline-first (PWA) com gráficos SVG interativos, controle de orçamento, metas e importação/exportação CSV/JSON.",
       topics: ["javascript", "pwa", "personal-finance", "svg-charts", "frontend", "html-css", "github-pages"]
     },
@@ -515,7 +516,7 @@
       tier: "medium",
       githubPages: false,
       vercelReady: false,
-      featured: true,
+      featured: false,
       description: "Projeto base em Java com Spring Boot para construção de APIs REST, rotas web, configuração Maven e boas práticas de camadas.",
       topics: ["java", "spring-boot", "maven", "rest-api", "backend"]
     },
@@ -566,49 +567,49 @@
       title: "RaBitQ HNSW",
       stack: "cpp20",
       language: "C++20",
-      category: "cpp20-sistemas",
+      category: "pesquisa-sota",
       audience: "developer",
       tier: "high",
       githubPages: false,
       vercelReady: false,
-      featured: false,
-      description: "Motor de busca vetorial em C++20 combinando quantização 1-bit não-viesada RaBitQ (SIGMOD 2024/2025) e índice HNSW.",
-      topics: ["cpp20", "rabitq", "hnsw", "vector-search", "quantization"]
+      featured: true,
+      description: "Busca vetorial em C++20 com Extended B-bit RaBitQ (SIGMOD 2025), rotação FWHT, IVF k-means++ e FastScan AVX2.",
+      topics: ["cpp20", "rabitq", "hnsw", "vector-search", "avx2"]
     },
     {
       slug: "bitnet-158-cpp",
       title: "BitNet b1.58 Engine",
       stack: "cpp20",
       language: "C++20",
-      category: "cpp20-sistemas",
+      category: "pesquisa-sota",
       audience: "developer",
       tier: "high",
       githubPages: false,
       vercelReady: false,
-      featured: false,
-      description: "Motor de inferência Transformer BitNet b1.58 em C++20 com pesos ternários (I2_S/Base3), lookup table TL1 e zero multiplicadores.",
-      topics: ["cpp20", "bitnet", "quantization", "inference-engine", "ternary-weights"]
+      featured: true,
+      description: "Treinador STE QAT e motor de inferência ternária 1.58-bit em C++20 com SubLN, ReLU², I2_S e kernels AVX2 TL1 sem multiplicação.",
+      topics: ["cpp20", "bitnet", "quantization", "inference-engine", "avx2"]
     },
     {
       slug: "mlkem-fips203-py",
-      title: "ML-KEM FIPS 203",
+      title: "ML-KEM FIPS 203 & X-Wing",
       stack: "python",
       language: "Python",
-      category: "python-backend",
+      category: "pesquisa-sota",
       audience: "developer",
       tier: "high",
       githubPages: false,
       vercelReady: false,
-      featured: false,
-      description: "Implementação pura em Python 3 do padrão pós-quântico NIST FIPS 203 (ML-KEM-512/768/1024) com NTT exata e cofre de arquivos.",
-      topics: ["python", "post-quantum", "ml-kem", "fips-203", "cryptography"]
+      featured: true,
+      description: "Criptografia pós-quântica NIST FIPS 203, RFC 7748 X25519 e híbrido IETF X-Wing validados em KATs oficiais, com cofre streaming MLKMV2.",
+      topics: ["python", "post-quantum", "ml-kem", "fips-203", "x-wing"]
     },
     {
       slug: "egwalker-studio",
       title: "Eg-walker Studio",
       stack: "web",
       language: "JavaScript",
-      category: "web-devtools",
+      category: "pesquisa-sota",
       audience: "developer",
       tier: "high",
       githubPages: true,
@@ -622,7 +623,7 @@
       title: "E-Graph EqSat Studio",
       stack: "web",
       language: "JavaScript",
-      category: "web-devtools",
+      category: "pesquisa-sota",
       audience: "developer",
       tier: "high",
       githubPages: true,
@@ -636,13 +637,13 @@
       title: "Trace What-If C++",
       stack: "cpp20",
       language: "C++20",
-      category: "cpp20-sistemas",
+      category: "pesquisa-sota",
       audience: "developer",
       tier: "high",
       githubPages: false,
       vercelReady: false,
       featured: false,
-      description: "Motor C++20 multithread de caminho crítico contrafactual (what-if p99) e detecção de contenção inter-traces em OTLP/NDJSON.",
+      description: "Caminho crítico contrafactual por poset de Hasse, Hedged Requests, Monte Carlo e contenção inter-traces em OTLP/Jaeger/Zipkin.",
       topics: ["cpp20", "distributed-tracing", "critical-path", "ddsketch", "observability"]
     },
     {
@@ -650,13 +651,13 @@
       title: "SQL Isolation Prover",
       stack: "python",
       language: "Python",
-      category: "python-backend",
+      category: "pesquisa-sota",
       audience: "developer",
       tier: "high",
       githubPages: false,
       vercelReady: false,
       featured: false,
-      description: "Analisador estático de anomalias de isolamento SQL (Write Skew, Lost Update, Phantom, Deadlock) via Static DSG em Python puro.",
+      description: "Provador estático de anomalias de isolamento SQL (Write Skew, Lost Update, Phantom, Deadlock) via Static DSG e reprodutor concorrente.",
       topics: ["python", "sql", "database-isolation", "static-analysis", "concurrency"]
     },
     {
@@ -664,42 +665,42 @@
       title: "RedactProof PNG",
       stack: "web",
       language: "JavaScript",
-      category: "web-devtools",
+      category: "pesquisa-sota",
       audience: "both",
       tier: "high",
       githubPages: true,
       vercelReady: true,
-      featured: false,
-      description: "Estúdio offline de tarja seletiva verificável em PNG único com Salted Quadtree Merkle, ECDSA P-256 e re-tarjamento transitivo.",
-      topics: ["javascript", "merkle-tree", "web-crypto", "png", "privacy", "security"]
+      featured: true,
+      description: "Tarja seletiva criptograficamente verificável em PNG único com Salted Quadtree Merkle, ECDSA P-256 e re-tarjamento transitivo.",
+      topics: ["javascript", "merkle-tree", "web-crypto", "png", "privacy"]
     },
     {
       slug: "vocal-formant-lab",
       title: "Vocal Formant Lab",
       stack: "web",
       language: "JavaScript",
-      category: "uso-diario",
+      category: "pesquisa-sota",
       audience: "public",
       tier: "high",
       githubPages: true,
       vercelReady: true,
-      featured: false,
-      description: "Laboratório vocal offline em tempo real com pitch YIN, Jitter/Shimmer/HNR, formantes LPC F1-F3 e trapézio vocálico PT-BR/EN.",
-      topics: ["javascript", "web-audio-api", "dsp", "speech-analysis", "formants", "acoustics"]
+      featured: true,
+      description: "Laboratório vocal em tempo real no navegador com pitch YIN, Jitter/Shimmer/HNR, formantes LPC F1–F3 e trapézio vocálico PT-BR/EN.",
+      topics: ["javascript", "web-audio-api", "dsp", "speech-analysis", "formants"]
     },
     {
       slug: "passa-na-porta",
       title: "Passa na Porta?",
       stack: "web",
       language: "JavaScript",
-      category: "uso-diario",
+      category: "pesquisa-sota",
       audience: "public",
       tier: "high",
       githubPages: true,
       vercelReady: true,
-      featured: false,
-      description: "Planejador de manobra SE(2) para móveis em corredores e auditor de acessibilidade cadeirante (NBR 9050 / ADA) 100% offline.",
-      topics: ["javascript", "motion-planning", "se2", "accessibility", "nbr-9050", "canvas"]
+      featured: true,
+      description: "Planejador de manobra SE(2) para móveis em corredores com EDT exato, SAT, A* e auditoria de acessibilidade NBR 9050 / ADA.",
+      topics: ["javascript", "motion-planning", "se2", "accessibility", "nbr-9050"]
     }
   ]);
 
