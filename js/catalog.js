@@ -701,6 +701,20 @@
       featured: true,
       description: "Planejador de manobra SE(2) para móveis em corredores com EDT exato, SAT, A* e auditoria de acessibilidade NBR 9050 / ADA.",
       topics: ["javascript", "motion-planning", "se2", "accessibility", "nbr-9050"]
+    },
+    {
+      slug: "estante-jogos",
+      title: "Estante de Jogos",
+      stack: "web",
+      language: "JavaScript",
+      category: "uso-diario",
+      audience: "public",
+      tier: "high",
+      githubPages: true,
+      vercelReady: true,
+      featured: false,
+      description: "Estante física interativa de jogos (Steam, Epic e GOG) com lombadas proporcionais, roleta do backlog, manual do jogador e consultor offline ou Gemini BYOK.",
+      topics: ["javascript", "game-library", "backlog", "byok", "vercel"]
     }
   ]);
 
