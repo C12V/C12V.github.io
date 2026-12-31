@@ -207,8 +207,11 @@ def check_github_and_pages_bases() -> None:
     assert '"https://" + OWNER.toLowerCase() + ".github.io/"' in catalog, "PAGES_BASE inválido"
     html = read_text("index.html")
     ext_links = re.findall(r'href="(https://[^"]+)"', html)
+    allowed_urls = {
+        "https://www.linkedin.com/in/carlos-moura-75588b2b6/",
+    }
     for url in ext_links:
-        assert url.startswith("https://github.com/C12V"), f"URL externa inesperada: {url}"
+        assert url.startswith("https://github.com/C12V") or url in allowed_urls, f"URL externa inesperada: {url}"
 
 
 def check_hygiene() -> None:
