@@ -594,6 +594,35 @@
       topics: ["cpp20", "vulkan", "spirv", "graphics-programming", "neural-rendering", "upscaling"]
     },
     {
+      slug: "plano-doc-studio",
+      title: "Plano Doc Studio",
+      stack: "web",
+      language: "JavaScript",
+      category: "pesquisa-sota",
+      audience: "both",
+      tier: "high",
+      githubPages: true,
+      vercelReady: true,
+      vercelUrl: "https://plano-doc-studio.vercel.app",
+      featured: false,
+      description: "Scanner SOTA de documentos no navegador (zero upload): Homografia Hartley DLT, proporção Zhang & He, Guided Filter O(N), Sauvola integral O(1), scrubber EXIF/GPS e PDF 1.4 multipágina.",
+      topics: ["javascript", "computer-vision", "homography", "guided-filter", "pdf-generator", "offline-first"]
+    },
+    {
+      slug: "faro-search",
+      title: "Faro Search",
+      stack: "cpp20",
+      language: "C++20",
+      category: "pesquisa-sota",
+      audience: "both",
+      tier: "high",
+      githubPages: false,
+      vercelReady: false,
+      featured: false,
+      description: "Motor local de busca híbrida em C++20/AVX2 sem dependências: extratores nativos de PDF/DOCX/ODT/EPUB, StreamVByte AVX2 (22 GB/s), Block-Max WAND exato, SymSpell e UI HTTP em loopback.",
+      topics: ["cpp20", "avx2", "search-engine", "block-max-wand", "streamvbyte", "information-retrieval"]
+    },
+    {
       slug: "rabitq-hnsw-cpp",
       title: "RaBitQ HNSW",
       stack: "cpp20",
