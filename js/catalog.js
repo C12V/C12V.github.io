@@ -278,6 +278,7 @@
       tier: "medium",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://regex-railroad-lab.vercel.app",
       featured: false,
       description: "Debugger offline de expressões regulares com parser próprio, diagrama railroad SVG, detector de ReDoS e suíte de testes.",
       topics: ["javascript", "regex", "railroad-diagram", "svg", "developer-tools"]
@@ -292,6 +293,7 @@
       tier: "medium",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://sql-explain-viz.vercel.app",
       featured: false,
       description: "Visualizador interativo em SVG de planos EXPLAIN (PostgreSQL JSON e SQLite) com diagnóstico de gargalos e comparação.",
       topics: ["javascript", "sql", "postgresql", "sqlite", "query-performance"]
@@ -306,6 +308,7 @@
       tier: "medium",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://diff-merge-studio.vercel.app",
       featured: false,
       description: "Ferramenta offline de diff e merge 3-way no navegador com algoritmo Myers por linha e palavra e exportação de patch unificado.",
       topics: ["javascript", "diff", "three-way-merge", "myers-diff", "developer-tools"]
@@ -320,6 +323,7 @@
       tier: "medium",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://algoritmo-viz.vercel.app",
       featured: false,
       description: "Visualizador interativo de algoritmos clássicos de Pathfinding (A*, Dijkstra, BFS, DFS) e Ordenação em Canvas 2D com pseudocódigo sincronizado.",
       topics: ["javascript", "algorithms", "pathfinding", "sorting", "canvas-2d", "education"]
@@ -334,6 +338,7 @@
       tier: "medium",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://racha-conta-web-zv18.vercel.app",
       featured: false,
       description: "Divisor de despesas de viagem, churrasco ou república que calcula o menor número possível de transferências PIX para quitar tudo.",
       topics: ["javascript", "expense-splitter", "graph-algorithm", "offline-first", "pt-br"]
@@ -348,6 +353,7 @@
       tier: "low",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://memo-cards-sm2-zv18.vercel.app",
       featured: false,
       description: "Flashcards 100% offline com algoritmo real de repetição espaçada SM-2, baralhos prontos e importação/exportação CSV.",
       topics: ["javascript", "flashcards", "spaced-repetition", "sm2", "study-tool"]
@@ -362,6 +368,7 @@
       tier: "low",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://cardapio-mercado-zv18.vercel.app",
       featured: false,
       description: "Planejador de cardápio semanal em PT-BR que consolida ingredientes repetidos e agrupa a lista de compras por corredor.",
       topics: ["javascript", "meal-planner", "shopping-list", "offline-first", "pt-br"]
@@ -376,6 +383,7 @@
       tier: "low",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://curriculo-pronto-zv18.vercel.app",
       featured: false,
       description: "Criador de currículo limpo, legível por sistemas ATS e 100% privado no navegador com 3 modelos e exportação PDF via impressão.",
       topics: ["javascript", "resume-builder", "ats-friendly", "print-css", "pt-br"]
@@ -390,6 +398,7 @@
       tier: "low",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://simula-sac-price.vercel.app",
       featured: false,
       description: "Comparador visual de financiamentos SAC vs Price em PT-BR com simulação de amortização extra e gráficos SVG de juros.",
       topics: ["javascript", "amortization", "sac-price", "svg-charts", "pt-br"]
@@ -404,6 +413,7 @@
       tier: "low",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://caderno-receitas-pro-zv18.vercel.app",
       featured: false,
       description: "Livro de receitas pessoal offline com escalonamento automático de porções em frações legíveis, modo cozinha e timers.",
       topics: ["javascript", "recipes", "cooking-timer", "offline-first", "pt-br"]
@@ -418,6 +428,7 @@
       tier: "low",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://foco-som-ambiente-zv18.vercel.app",
       featured: false,
       description: "Estúdio offline de foco e estudo com mixer de sons ambientes sintetizados via Web Audio API (chuva, vento, ruído marrom).",
       topics: ["javascript", "web-audio-api", "ambient-sound", "focus-timer", "pt-br"]
@@ -432,6 +443,7 @@
       tier: "low",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://casa-carro-alertas-zv18.vercel.app",
       featured: false,
       description: "Organizador offline de garantias, revisões do carro por km/data, vacinas de pets e manutenções da casa com exportação .ics.",
       topics: ["javascript", "maintenance-tracker", "icalendar", "offline-first", "pt-br"]
@@ -446,6 +458,7 @@
       tier: "low",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://roteiro-viagem-zv18.vercel.app",
       featured: false,
       description: "Planejador offline de viagens em PT-BR com itinerário dia a dia, checklist de mala por clima, orçamento e guia imprimível.",
       topics: ["javascript", "travel-planner", "packing-list", "offline-first", "pt-br"]
@@ -460,6 +473,7 @@
       tier: "low",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://estante-leitura-zv18.vercel.app",
       featured: false,
       description: "Rastreador visual de livros e meta anual de leitura 100% offline com estante SVG, ritmo de páginas, citações e calendário.",
       topics: ["javascript", "reading-tracker", "bookshelf", "svg", "pt-br"]
@@ -474,6 +488,7 @@
       tier: "low",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://conversor-esperto.vercel.app",
       featured: false,
       description: "Conversor instantâneo offline em PT-BR com barra de busca natural para culinária por ingrediente, medidas, consumo e tamanhos.",
       topics: ["javascript", "unit-converter", "cooking-weights", "offline-first", "pt-br"]
@@ -488,6 +503,7 @@
       tier: "low",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://radar-assinaturas-zv18.vercel.app",
       featured: false,
       description: "Painel offline em PT-BR para enxergar o custo anual das suas assinaturas, simular cancelamentos e exportar alertas .ics.",
       topics: ["javascript", "subscriptions", "icalendar", "offline-first", "pt-br"]
@@ -502,6 +518,7 @@
       tier: "medium",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://financas-pessoais-pwa-two.vercel.app",
       featured: false,
       description: "Gestor de finanças pessoais offline-first (PWA) com gráficos SVG interativos, controle de orçamento, metas e importação/exportação CSV/JSON.",
       topics: ["javascript", "pwa", "personal-finance", "svg-charts", "frontend", "html-css", "github-pages"]
@@ -563,6 +580,20 @@
       topics: ["html5", "css3", "javascript", "veterinary", "form", "pt-br"]
     },
     {
+      slug: "ffx-vulkan-neural-upscaler",
+      title: "FFX Vulkan Neural Upscaler",
+      stack: "cpp20",
+      language: "C++20",
+      category: "pesquisa-sota",
+      audience: "developer",
+      tier: "high",
+      githubPages: false,
+      vercelReady: false,
+      featured: true,
+      description: "Motor de upscaling temporal neural em C++20/Vulkan (SPIR-V nativo, zero dependências, ABI FSR 3.1.2) com pipelines DP4a, FP16 e FP32 em VRAM e suporte zero-copy a VkImage/VkBuffer.",
+      topics: ["cpp20", "vulkan", "spirv", "graphics-programming", "neural-rendering", "upscaling"]
+    },
+    {
       slug: "rabitq-hnsw-cpp",
       title: "RaBitQ HNSW",
       stack: "cpp20",
@@ -614,6 +645,7 @@
       tier: "high",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://egwalker-studio.vercel.app",
       featured: false,
       description: "Estúdio interativo offline do algoritmo local-first Eg-walker (EuroSys 2025) com 3 peers, DAG causal SVG e fuzz de convergência.",
       topics: ["javascript", "eg-walker", "crdt", "local-first", "distributed-systems"]
@@ -628,6 +660,7 @@
       tier: "high",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://egraph-eqsat-studio.vercel.app",
       featured: false,
       description: "Superotimizador de compilador interativo baseado em E-Graphs e Equality Saturation com visualizador SVG e modelo de custo.",
       topics: ["javascript", "e-graphs", "equality-saturation", "compilers", "svg"]
@@ -670,6 +703,7 @@
       tier: "high",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://redact-proof-png.vercel.app",
       featured: true,
       description: "Tarja seletiva criptograficamente verificável em PNG único com Salted Quadtree Merkle, ECDSA P-256 e re-tarjamento transitivo.",
       topics: ["javascript", "merkle-tree", "web-crypto", "png", "privacy"]
@@ -684,7 +718,8 @@
       tier: "high",
       githubPages: true,
       vercelReady: true,
-      featured: true,
+      vercelUrl: "https://vocal-formant-lab.vercel.app",
+      featured: false,
       description: "Laboratório vocal em tempo real no navegador com pitch YIN, Jitter/Shimmer/HNR, formantes LPC F1–F3 e trapézio vocálico PT-BR/EN.",
       topics: ["javascript", "web-audio-api", "dsp", "speech-analysis", "formants"]
     },
@@ -698,6 +733,7 @@
       tier: "high",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://passa-na-porta.vercel.app",
       featured: true,
       description: "Planejador de manobra SE(2) para móveis em corredores com EDT exato, SAT, A* e auditoria de acessibilidade NBR 9050 / ADA.",
       topics: ["javascript", "motion-planning", "se2", "accessibility", "nbr-9050"]
@@ -712,6 +748,7 @@
       tier: "high",
       githubPages: true,
       vercelReady: true,
+      vercelUrl: "https://estante-jogos.vercel.app",
       featured: false,
       description: "Estante física interativa de jogos (Steam, Epic e GOG) com lombadas proporcionais, roleta do backlog, manual do jogador e consultor offline ou Gemini BYOK.",
       topics: ["javascript", "game-library", "backlog", "byok", "vercel"]

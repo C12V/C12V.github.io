@@ -155,7 +155,8 @@
     links.className = "item-links";
 
     if (project.githubPages) {
-      links.appendChild(createExternalLink(catalog.pagesBase + project.slug + "/", "Abrir app ↗", true));
+      const demoUrl = project.vercelUrl || (catalog.pagesBase + project.slug + "/");
+      links.appendChild(createExternalLink(demoUrl, "Abrir app ↗", true));
     }
     links.appendChild(createExternalLink(catalog.githubBase + project.slug, "Código ↗", !project.githubPages));
 
@@ -279,7 +280,8 @@
     links.className = "row-links";
 
     if (project.githubPages) {
-      links.appendChild(createExternalLink(catalog.pagesBase + project.slug + "/", "Demo ↗", true));
+      const demoUrl = project.vercelUrl || (catalog.pagesBase + project.slug + "/");
+      links.appendChild(createExternalLink(demoUrl, "Demo ↗", true));
     }
     links.appendChild(createExternalLink(catalog.githubBase + project.slug, "Repo ↗", !project.githubPages));
 
