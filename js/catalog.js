@@ -580,6 +580,36 @@
       topics: ["html5", "css3", "javascript", "veterinary", "form", "pt-br"]
     },
     {
+      slug: "sol-no-ape",
+      title: "Sol no Apê",
+      stack: "web",
+      language: "JavaScript",
+      category: "pesquisa-sota",
+      audience: "both",
+      tier: "high",
+      githubPages: true,
+      vercelReady: true,
+      vercelUrl: "https://sol-no-ape.vercel.app",
+      featured: true,
+      description: "Simulador solar, térmico, de reflexo no monitor e luz de plantas (DLI) dentro do apartamento: astronomia NREL SPA, ray-tracing 2.5D com varanda/prédio vizinho e radiosidade difusa.",
+      topics: ["javascript", "solar-astronomy", "ray-tracing", "radiosity", "architecture", "offline-first"]
+    },
+    {
+      slug: "pericia-midia-local",
+      title: "Perícia de Mídia Local",
+      stack: "web",
+      language: "JavaScript",
+      category: "pesquisa-sota",
+      audience: "both",
+      tier: "high",
+      githubPages: true,
+      vercelReady: true,
+      vercelUrl: "https://pericia-midia-local.vercel.app",
+      featured: true,
+      description: "Laboratório zero-upload de perícia física de mídia: detector de cortes em áudio via ENF 60 Hz + fase de Hilbert, JPEG Ghosts de Farid, DCT Benford e Copy-Move.",
+      topics: ["javascript", "digital-forensics", "enf-analysis", "jpeg-ghosts", "dsp", "offline-first"]
+    },
+    {
       slug: "ffx-vulkan-neural-upscaler",
       title: "FFX Vulkan Neural Upscaler",
       stack: "cpp20",
@@ -618,7 +648,7 @@
       tier: "high",
       githubPages: false,
       vercelReady: false,
-      featured: false,
+      featured: true,
       description: "Motor local de busca híbrida em C++20/AVX2 sem dependências: extratores nativos de PDF/DOCX/ODT/EPUB, StreamVByte AVX2 (22 GB/s), Block-Max WAND exato, SymSpell e UI HTTP em loopback.",
       topics: ["cpp20", "avx2", "search-engine", "block-max-wand", "streamvbyte", "information-retrieval"]
     },
@@ -646,7 +676,7 @@
       tier: "high",
       githubPages: false,
       vercelReady: false,
-      featured: true,
+      featured: false,
       description: "Treinador STE QAT e motor de inferência ternária 1.58-bit em C++20 com SubLN, ReLU², I2_S e kernels AVX2 TL1 sem multiplicação.",
       topics: ["cpp20", "bitnet", "quantization", "inference-engine", "avx2"]
     },
@@ -733,7 +763,7 @@
       githubPages: true,
       vercelReady: true,
       vercelUrl: "https://redact-proof-png.vercel.app",
-      featured: true,
+      featured: false,
       description: "Tarja seletiva criptograficamente verificável em PNG único com Salted Quadtree Merkle, ECDSA P-256 e re-tarjamento transitivo.",
       topics: ["javascript", "merkle-tree", "web-crypto", "png", "privacy"]
     },
@@ -763,7 +793,7 @@
       githubPages: true,
       vercelReady: true,
       vercelUrl: "https://passa-na-porta.vercel.app",
-      featured: true,
+      featured: false,
       description: "Planejador de manobra SE(2) para móveis em corredores com EDT exato, SAT, A* e auditoria de acessibilidade NBR 9050 / ADA.",
       topics: ["javascript", "motion-planning", "se2", "accessibility", "nbr-9050"]
     },
