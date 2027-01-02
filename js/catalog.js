@@ -811,6 +811,20 @@
       featured: false,
       description: "Estante física interativa de jogos (Steam, Epic e GOG) com lombadas proporcionais, roleta do backlog, manual do jogador e consultor offline ou Gemini BYOK.",
       topics: ["javascript", "game-library", "backlog", "byok", "vercel"]
+    },
+    {
+      slug: "RoboIAESP32",
+      title: "RoboIA — ESP32 Explorer",
+      stack: "cpp20",
+      language: "C++ / JS",
+      category: "pesquisa-sota",
+      audience: "developer",
+      tier: "high",
+      githubPages: false,
+      vercelReady: false,
+      featured: false,
+      description: "Simulador 3D Three.js com agente DQN RL, exportador Sim-to-Real TinyML (PROGMEM, 0 heap) para ESP32 RoboCore Vespa, RoboARM 4-DOF e suíte E2E de 10 níveis.",
+      topics: ["esp32", "tinyml", "robotics", "threejs", "reinforcement-learning", "arduino"]
     }
   ]);
 
