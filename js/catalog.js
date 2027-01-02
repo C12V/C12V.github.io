@@ -545,7 +545,7 @@
       category: "java-frontend",
       audience: "public",
       tier: "low",
-      githubPages: true,
+      githubPages: false,
       vercelReady: false,
       featured: false,
       description: "Aplicação front-end para busca e consulta de filmes integrada à API do TMDB com exibição de detalhes, avaliação e pôsteres.",
@@ -559,7 +559,7 @@
       category: "java-frontend",
       audience: "public",
       tier: "low",
-      githubPages: true,
+      githubPages: false,
       vercelReady: false,
       featured: false,
       description: "Coleção de interfaces, layouts responsivos e exercícios práticos de HTML5, CSS3 e JavaScript puro.",
@@ -851,6 +851,8 @@
       githubPages: false,
       vercelReady: false,
       featured: false,
+      license: "Apache-2.0",
+      metric: "DQN RL · TinyML PROGMEM ESP32",
       description: "Simulador 3D Three.js com agente DQN RL, exportador Sim-to-Real TinyML (PROGMEM, 0 heap) para ESP32 RoboCore Vespa, RoboARM 4-DOF e suíte E2E de 10 níveis.",
       topics: ["esp32", "tinyml", "robotics", "threejs", "reinforcement-learning", "arduino"]
     }
