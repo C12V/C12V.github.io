@@ -591,6 +591,8 @@
       vercelReady: true,
       vercelUrl: "https://sol-no-ape.vercel.app",
       featured: true,
+      license: "Apache-2.0",
+      metric: "±0,0003° SPA · Ray-tracing 2.5D",
       description: "Simulador solar, térmico, de reflexo no monitor e luz de plantas (DLI) dentro do apartamento: astronomia NREL SPA, ray-tracing 2.5D com varanda/prédio vizinho e radiosidade difusa.",
       topics: ["javascript", "solar-astronomy", "ray-tracing", "radiosity", "architecture", "offline-first"]
     },
@@ -606,6 +608,8 @@
       vercelReady: true,
       vercelUrl: "https://pericia-midia-local.vercel.app",
       featured: true,
+      license: "Apache-2.0",
+      metric: "Corte 20 ms · ENF z=6,48",
       description: "Laboratório zero-upload de perícia física de mídia: detector de cortes em áudio via ENF 60 Hz + fase de Hilbert, JPEG Ghosts de Farid, DCT Benford e Copy-Move.",
       topics: ["javascript", "digital-forensics", "enf-analysis", "jpeg-ghosts", "dsp", "offline-first"]
     },
@@ -620,6 +624,8 @@
       githubPages: false,
       vercelReady: false,
       featured: true,
+      license: "Apache-2.0",
+      metric: "1080p em 10,6 ms · 9 passes VRAM",
       description: "Motor de upscaling temporal neural em C++20/Vulkan (SPIR-V nativo, zero dependências, ABI FSR 3.1.2) com pipelines DP4a, FP16 e FP32 em VRAM e suporte zero-copy a VkImage/VkBuffer.",
       topics: ["cpp20", "vulkan", "spirv", "graphics-programming", "neural-rendering", "upscaling"]
     },
@@ -635,6 +641,8 @@
       vercelReady: true,
       vercelUrl: "https://plano-doc-studio.vercel.app",
       featured: false,
+      license: "Apache-2.0",
+      metric: "Hartley DLT · PDF 1.4 nativo",
       description: "Scanner SOTA de documentos no navegador (zero upload): Homografia Hartley DLT, proporção Zhang & He, Guided Filter O(N), Sauvola integral O(1), scrubber EXIF/GPS e PDF 1.4 multipágina.",
       topics: ["javascript", "computer-vision", "homography", "guided-filter", "pdf-generator", "offline-first"]
     },
@@ -649,6 +657,8 @@
       githubPages: false,
       vercelReady: false,
       featured: true,
+      license: "Apache-2.0",
+      metric: "22,15 GB/s AVX2 · 149 µs p50",
       description: "Motor local de busca híbrida em C++20/AVX2 sem dependências: extratores nativos de PDF/DOCX/ODT/EPUB, StreamVByte AVX2 (22 GB/s), Block-Max WAND exato, SymSpell e UI HTTP em loopback.",
       topics: ["cpp20", "avx2", "search-engine", "block-max-wand", "streamvbyte", "information-retrieval"]
     },
@@ -663,6 +673,8 @@
       githubPages: false,
       vercelReady: false,
       featured: true,
+      license: "Apache-2.0",
+      metric: "0,9195 Recall@10 · FWHT AVX2",
       description: "Busca vetorial em C++20 com Extended B-bit RaBitQ (SIGMOD 2025), rotação FWHT, IVF k-means++ e FastScan AVX2.",
       topics: ["cpp20", "rabitq", "hnsw", "vector-search", "avx2"]
     },
@@ -677,6 +689,8 @@
       githubPages: false,
       vercelReady: false,
       featured: false,
+      license: "Apache-2.0",
+      metric: "TL1 AVX2 sem multiplicação",
       description: "Treinador STE QAT e motor de inferência ternária 1.58-bit em C++20 com SubLN, ReLU², I2_S e kernels AVX2 TL1 sem multiplicação.",
       topics: ["cpp20", "bitnet", "quantization", "inference-engine", "avx2"]
     },
@@ -691,6 +705,8 @@
       githubPages: false,
       vercelReady: false,
       featured: true,
+      license: "Apache-2.0",
+      metric: "KATs NIST ACVP · X-Wing híbrido",
       description: "Criptografia pós-quântica NIST FIPS 203, RFC 7748 X25519 e híbrido IETF X-Wing validados em KATs oficiais, com cofre streaming MLKMV2.",
       topics: ["python", "post-quantum", "ml-kem", "fips-203", "x-wing"]
     },
@@ -706,6 +722,7 @@
       vercelReady: true,
       vercelUrl: "https://egwalker-studio.vercel.app",
       featured: false,
+      metric: "EuroSys 2025 · 3 peers DAG",
       description: "Estúdio interativo offline do algoritmo local-first Eg-walker (EuroSys 2025) com 3 peers, DAG causal SVG e fuzz de convergência.",
       topics: ["javascript", "eg-walker", "crdt", "local-first", "distributed-systems"]
     },
@@ -721,6 +738,7 @@
       vercelReady: true,
       vercelUrl: "https://egraph-eqsat-studio.vercel.app",
       featured: false,
+      metric: "Equality Saturation SVG",
       description: "Superotimizador de compilador interativo baseado em E-Graphs e Equality Saturation com visualizador SVG e modelo de custo.",
       topics: ["javascript", "e-graphs", "equality-saturation", "compilers", "svg"]
     },
@@ -735,6 +753,8 @@
       githubPages: false,
       vercelReady: false,
       featured: false,
+      license: "Apache-2.0",
+      metric: "Hasse poset · Monte Carlo",
       description: "Caminho crítico contrafactual por poset de Hasse, Hedged Requests, Monte Carlo e contenção inter-traces em OTLP/Jaeger/Zipkin.",
       topics: ["cpp20", "distributed-tracing", "critical-path", "ddsketch", "observability"]
     },
@@ -749,6 +769,8 @@
       githubPages: false,
       vercelReady: false,
       featured: false,
+      license: "Apache-2.0",
+      metric: "Static DSG · reprodutor real",
       description: "Provador estático de anomalias de isolamento SQL (Write Skew, Lost Update, Phantom, Deadlock) via Static DSG e reprodutor concorrente.",
       topics: ["python", "sql", "database-isolation", "static-analysis", "concurrency"]
     },
@@ -764,6 +786,8 @@
       vercelReady: true,
       vercelUrl: "https://redact-proof-png.vercel.app",
       featured: false,
+      license: "Apache-2.0",
+      metric: "Quadtree Merkle · ECDSA P-256",
       description: "Tarja seletiva criptograficamente verificável em PNG único com Salted Quadtree Merkle, ECDSA P-256 e re-tarjamento transitivo.",
       topics: ["javascript", "merkle-tree", "web-crypto", "png", "privacy"]
     },
@@ -779,6 +803,7 @@
       vercelReady: true,
       vercelUrl: "https://vocal-formant-lab.vercel.app",
       featured: false,
+      metric: "YIN pitch · Formantes LPC F1–F3",
       description: "Laboratório vocal em tempo real no navegador com pitch YIN, Jitter/Shimmer/HNR, formantes LPC F1–F3 e trapézio vocálico PT-BR/EN.",
       topics: ["javascript", "web-audio-api", "dsp", "speech-analysis", "formants"]
     },
@@ -794,6 +819,8 @@
       vercelReady: true,
       vercelUrl: "https://passa-na-porta.vercel.app",
       featured: false,
+      license: "Apache-2.0",
+      metric: "SE(2) A* · NBR 9050 / ADA",
       description: "Planejador de manobra SE(2) para móveis em corredores com EDT exato, SAT, A* e auditoria de acessibilidade NBR 9050 / ADA.",
       topics: ["javascript", "motion-planning", "se2", "accessibility", "nbr-9050"]
     },
@@ -809,6 +836,7 @@
       vercelReady: true,
       vercelUrl: "https://estante-jogos.vercel.app",
       featured: false,
+      metric: "BYOK local · CSP estrita",
       description: "Estante física interativa de jogos (Steam, Epic e GOG) com lombadas proporcionais, roleta do backlog, manual do jogador e consultor offline ou Gemini BYOK.",
       topics: ["javascript", "game-library", "backlog", "byok", "vercel"]
     },

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Arquivo técnico de Carlos (C12V): sistemas em C++20, criptografia pós-quântica, verificação formal em Python e aplicações web offline-first.">
+  <meta name="description" content="Arquivo técnico de Carlos (C12V): sistemas em C++20, criptografia pós-quântica, perícia física de mídia, computação gráfica Vulkan e aplicações web offline-first.">
   <meta name="color-scheme" content="light dark">
   <title>Carlos (C12V) — Arquivo de Engenharia</title>
   <link rel="stylesheet" href="css/portal.css">
@@ -19,6 +19,10 @@
         <a href="#catalogo">Índice</a>
         <a href="https://github.com/C12V" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/carlos-moura-75588b2b6/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <button type="button" class="cmd-btn" id="cmd-open" aria-label="Buscar projetos com atalho Ctrl+K">
+          <span>Buscar</span>
+          <kbd>Ctrl K</kbd>
+        </button>
         <button type="button" class="theme-btn" id="theme-toggle" aria-label="Alternar tema claro ou escuro" aria-pressed="false">
           <span id="theme-label">Escuro</span>
         </button>
@@ -29,29 +33,49 @@
       <div class="intro-main">
         <h1>Sistemas, algoritmos e ferramentas feitas para rodar localmente.</h1>
         <p class="intro-text">
-          Repositório pessoal de Carlos (<code>@C12V</code>). Motores em C++20 sem dependências externas,
-          criptografia pós-quântica e verificação estática em Python, e aplicações web estáticas auditadas para funcionar offline.
+          Repositório pessoal de Carlos (<code>@C12V</code>). Motores em C++20/Vulkan/AVX2 sem dependências externas,
+          criptografia pós-quântica e análise estática em Python, e laboratórios web auditados para funcionar offline.
         </p>
-      </div>
-      <aside class="colophon" aria-label="Resumo do arquivo">
-        <dl class="colophon-list">
-          <div class="colophon-row">
+
+        <dl class="stat-strip" aria-label="Resumo do arquivo">
+          <div class="stat-cell">
             <dt>Repositórios</dt>
             <dd id="stat-total">0</dd>
           </div>
-          <div class="colophon-row">
-            <dt>Apps no navegador</dt>
+          <div class="stat-cell">
+            <dt>Apps ao vivo</dt>
             <dd id="stat-live">0</dd>
           </div>
-          <div class="colophon-row">
-            <dt>Linguagens</dt>
-            <dd id="stat-langs">0</dd>
+          <div class="stat-cell">
+            <dt>Apache-2.0</dt>
+            <dd id="stat-apache">0</dd>
           </div>
-          <div class="colophon-row">
+          <div class="stat-cell">
             <dt>Prontos p/ Vercel</dt>
             <dd id="stat-vercel">0</dd>
           </div>
         </dl>
+      </div>
+
+      <aside class="hero-workbench" aria-label="Bancada de demonstração ao vivo">
+        <div class="workbench-head">
+          <span class="workbench-kicker">Bancada ao vivo</span>
+          <div class="workbench-tabs" role="group" aria-label="Selecionar demonstração">
+            <button type="button" class="wb-tab" data-hero-mode="sol" aria-pressed="true">Sol 2.5D</button>
+            <button type="button" class="wb-tab" data-hero-mode="enf" aria-pressed="false">ENF 60 Hz</button>
+            <button type="button" class="wb-tab" data-hero-mode="perf" aria-pressed="false">Vulkan / AVX2</button>
+          </div>
+        </div>
+        <div class="workbench-canvas-wrap">
+          <canvas id="hero-canvas" aria-label="Simulação interativa de engenharia em tempo real"></canvas>
+        </div>
+        <div class="workbench-foot">
+          <span class="wb-readout" id="hero-readout">—</span>
+          <div class="wb-links">
+            <a id="hero-link-primary" class="link-primary" href="https://github.com/C12V/sol-no-ape" target="_blank" rel="noopener noreferrer">Abrir ↗</a>
+            <a id="hero-link-secondary" href="https://github.com/C12V/sol-no-ape" target="_blank" rel="noopener noreferrer">Código ↗</a>
+          </div>
+        </div>
       </aside>
     </div>
   </header>
@@ -60,7 +84,7 @@
     <section class="section-block" id="selecao" aria-labelledby="featured-heading">
       <div class="section-header">
         <h2 id="featured-heading">Trabalhos em Destaque</h2>
-        <span class="section-meta">Pesquisa aplicada, criptografia e ferramentas interativas</span>
+        <span class="section-meta">6 projetos canônicos · pranchas técnicas e métricas verificadas</span>
       </div>
       <ol class="featured-ledger" id="featured-grid"></ol>
     </section>
@@ -69,6 +93,15 @@
       <div class="section-header">
         <h2 id="catalog-heading">Índice Completo</h2>
         <span class="section-meta" id="results-count" aria-live="polite"></span>
+      </div>
+
+      <div class="stack-panel" aria-label="Distribuição por linguagem">
+        <div class="stack-panel-head">
+          <span class="stack-panel-label">Distribuição por stack (clique para filtrar)</span>
+          <button type="button" class="stack-clear" id="stack-clear" hidden>Limpar stack</button>
+        </div>
+        <canvas id="stack-canvas" class="stack-canvas" aria-label="Gráfico proporcional de linguagens"></canvas>
+        <div class="stack-legend" id="stack-legend" role="group" aria-label="Legenda de linguagens"></div>
       </div>
 
       <div class="index-controls" role="region" aria-label="Filtros do índice">
@@ -80,17 +113,30 @@
             <input
               type="search"
               id="search-input"
-              placeholder="Filtrar por nome, stack, algoritmo ou tópico (atalho /)"
+              placeholder="Filtrar por nome, stack, algoritmo ou tópico (atalho / ou Ctrl+K)"
               autocomplete="off"
               spellcheck="false"
             >
             <button type="button" class="clear-btn" id="clear-search" hidden aria-label="Limpar filtro">Limpar</button>
           </div>
 
-          <button type="button" class="live-filter-btn" id="live-only-toggle" aria-pressed="false">
-            <span class="live-indicator" aria-hidden="true"></span>
-            <span>Somente com demo ao vivo</span>
-          </button>
+          <div class="filter-actions">
+            <button type="button" class="toggle-btn" id="apache-only-toggle" aria-pressed="false">
+              <span>Apache-2.0</span>
+            </button>
+
+            <button type="button" class="live-filter-btn" id="live-only-toggle" aria-pressed="false">
+              <span class="live-indicator" aria-hidden="true"></span>
+              <span>Demo ao vivo</span>
+            </button>
+
+            <label class="sr-only" for="sort-select">Ordenar projetos</label>
+            <select id="sort-select" class="sort-select" aria-label="Ordenar projetos">
+              <option value="sota">Ordem editorial (SOTA)</option>
+              <option value="live">Demo ao vivo primeiro</option>
+              <option value="az">Ordem alfabética (A–Z)</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -99,7 +145,7 @@
         <span>Projeto</span>
         <span>Descrição</span>
         <span>Stack</span>
-        <span class="align-right">Links</span>
+        <span class="align-right">Ações</span>
       </div>
 
       <ol class="archive-ledger" id="projects-grid"></ol>
@@ -111,9 +157,28 @@
     </section>
   </main>
 
+  <dialog id="project-modal" class="dossier-dialog" aria-labelledby="modal-title">
+    <article class="dossier-body">
+      <header class="dossier-head">
+        <div>
+          <p class="dossier-kicker" id="modal-kicker"></p>
+          <h2 id="modal-title" class="dossier-title"></h2>
+          <p class="dossier-slug" id="modal-slug"></p>
+        </div>
+        <button type="button" class="dossier-close" id="modal-close" aria-label="Fechar dossiê">Fechar</button>
+      </header>
+
+      <div class="dossier-badges" id="modal-badges"></div>
+      <div class="dossier-metric" id="modal-metric" hidden></div>
+      <p class="dossier-desc" id="modal-desc"></p>
+      <div class="dossier-topics" id="modal-topics"></div>
+      <footer class="dossier-links" id="modal-links"></footer>
+    </article>
+  </dialog>
+
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <span>Carlos (C12V) — código aberto sob licença MIT.</span>
+      <span>Carlos (C12V) — projetos sob Apache-2.0 e MIT.</span>
       <div class="footer-links">
         <a href="https://github.com/C12V" target="_blank" rel="noopener noreferrer">github.com/C12V</a>
         <a href="https://www.linkedin.com/in/carlos-moura-75588b2b6/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -123,6 +188,7 @@
   </footer>
 
   <script src="js/catalog.js"></script>
+  <script src="js/visuals.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

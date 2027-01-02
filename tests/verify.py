@@ -12,6 +12,7 @@ REQUIRED_FILES = [
     "vercel.json",
     "css/portal.css",
     "js/catalog.js",
+    "js/visuals.js",
     "js/app.js",
     "tests/verify.py",
     "README.md",
@@ -71,7 +72,7 @@ def check_local_assets() -> None:
 
 
 def check_no_http_or_cdn() -> None:
-    for rel in ["index.html", "css/portal.css", "js/catalog.js", "js/app.js"]:
+    for rel in ["index.html", "css/portal.css", "js/catalog.js", "js/visuals.js", "js/app.js"]:
         content = read_text(rel).replace("http://www.w3.org/2000/svg", "")
         assert "http://" not in content, f"URL http:// encontrada em {rel}"
         for cdn in ["cdnjs.cloudflare.com", "fonts.googleapis.com", "cdn.jsdelivr.net", "unpkg.com"]:
@@ -114,10 +115,14 @@ def check_no_inline_handlers() -> None:
 
 
 def check_no_dangerous_sinks() -> None:
-    for rel in ["index.html", "js/catalog.js", "js/app.js"]:
+    for rel in ["index.html", "js/catalog.js", "js/visuals.js", "js/app.js"]:
         content = read_text(rel)
         for sink in FORBIDDEN_SINKS:
             assert sink not in content, f"Sink proibido ({sink}) encontrado em {rel}"
+        if rel.endswith(".js"):
+            assert ".style." not in content, f"Atribuição .style. encontrada em {rel}"
+        else:
+            assert not re.search(r"\bstyle\s*=", content, flags=re.IGNORECASE), "Atributo style= encontrado em index.html"
 
 
 def check_external_links_rel() -> None:
@@ -174,7 +179,7 @@ def check_dom_ids_match() -> None:
 def check_syntax_balance() -> None:
     pairs = {"{": "}", "(": ")", "[": "]"}
     closing = {v: k for k, v in pairs.items()}
-    for rel in ["css/portal.css", "js/catalog.js", "js/app.js"]:
+    for rel in ["css/portal.css", "js/catalog.js", "js/visuals.js", "js/app.js"]:
         text = read_text(rel)
         stack = []
         in_str = None
