@@ -6,13 +6,13 @@
   const PAGES_BASE = "https://" + OWNER.toLowerCase() + ".github.io/";
 
   const CATEGORIES = Object.freeze([
-    { id: "todos", label: "Todos" },
-    { id: "pesquisa-sota", label: "Pesquisa & SOTA" },
-    { id: "uso-diario", label: "Uso Diário" },
-    { id: "cpp20-sistemas", label: "C++20 / Sistemas" },
-    { id: "python-backend", label: "Python & Backend" },
-    { id: "web-devtools", label: "Web DevTools" },
-    { id: "java-frontend", label: "Java & Front-end" }
+    { id: "principais", label: "Principais", labelEn: "Core Projects" },
+    { id: "pesquisa-sota", label: "Pesquisa & SOTA", labelEn: "Research & SOTA" },
+    { id: "uso-diario", label: "Uso Diário", labelEn: "Everyday Apps" },
+    { id: "cpp20-sistemas", label: "C++20 / Sistemas", labelEn: "C++20 / Systems" },
+    { id: "python-backend", label: "Python & Backend", labelEn: "Python & Backend" },
+    { id: "web-devtools", label: "Web DevTools", labelEn: "Web DevTools" },
+    { id: "estudos", label: "Estudos & Base", labelEn: "Studies & Foundations" }
   ]);
 
   const PROJECTS = Object.freeze([
@@ -28,6 +28,7 @@
       vercelReady: false,
       featured: false,
       description: "CLI de backup incremental com deduplicação por Content-Defined Chunking (FastCDC), SHA-256 e verificação de integridade.",
+      descriptionEn: "Incremental backup CLI featuring Content-Defined Chunking (FastCDC) deduplication, SHA-256 addressing, and integrity verification.",
       topics: ["cpp20", "deduplication", "fastcdc", "backup-cli", "sha256"]
     },
     {
@@ -42,6 +43,7 @@
       vercelReady: false,
       featured: false,
       description: "CLI de benchmark estatístico de comandos com warmup, percentis p50/p95/p99, Bootstrap CI e teste Mann-Whitney U.",
+      descriptionEn: "Statistical command benchmarking CLI with warmup runs, p50/p95/p99 percentiles, Bootstrap confidence intervals, and Mann-Whitney U tests.",
       topics: ["cpp20", "benchmarking", "statistics", "cli-tool", "performance"]
     },
     {
@@ -56,6 +58,7 @@
       vercelReady: false,
       featured: false,
       description: "Analisador streaming de logs em C++20 com algoritmo Drain para extração de templates e Welford/EWMA para anomalias.",
+      descriptionEn: "Streaming log analyzer in C++20 using the Drain template extraction algorithm and Welford/EWMA anomaly detection.",
       topics: ["cpp20", "log-analysis", "drain-algorithm", "anomaly-detection", "observability"]
     },
     {
@@ -70,6 +73,7 @@
       vercelReady: false,
       featured: false,
       description: "Processador analítico CLI para CSVs grandes em C++20 com inferência de tipos, GROUP BY, Hash Join e cardinalidade HyperLogLog.",
+      descriptionEn: "Analytical CLI processor for large CSV files in C++20 with type inference, GROUP BY, Hash Join, and HyperLogLog cardinality estimation.",
       topics: ["cpp20", "csv", "data-engineering", "hyperloglog", "cli-tool"]
     },
     {
@@ -84,6 +88,7 @@
       vercelReady: false,
       featured: false,
       description: "Gerador e aplicador de patches binários em C++20 usando algoritmo Rsync (rolling Adler-32 + SHA-256) para arquivos grandes.",
+      descriptionEn: "Binary patch generator and applier in C++20 implementing the Rsync algorithm (rolling Adler-32 + SHA-256) for large files.",
       topics: ["cpp20", "rsync", "binary-diff", "rolling-hash", "systems-programming"]
     },
     {
@@ -98,6 +103,7 @@
       vercelReady: false,
       featured: false,
       description: "Diff semântico estrutural de JSON em C++20 com pareamento de arrays por chave, filtros ignorados e RFC 6902 JSON Patch.",
+      descriptionEn: "Semantic structural JSON diff in C++20 with key-based array matching, ignore filters, and RFC 6902 JSON Patch output.",
       topics: ["cpp20", "json", "json-patch", "diff-tool", "cli-tool"]
     },
     {
@@ -112,6 +118,7 @@
       vercelReady: false,
       featured: false,
       description: "Scanner multithread de vazamento de segredos em código (C++20) com Aho-Corasick, entropia de Shannon e saída SARIF.",
+      descriptionEn: "Multithreaded secret-leak scanner for source trees in C++20 combining Aho-Corasick matching, Shannon entropy scoring, and SARIF output.",
       topics: ["cpp20", "security", "secret-scanning", "aho-corasick", "sarif"]
     },
     {
@@ -126,6 +133,7 @@
       vercelReady: false,
       featured: false,
       description: "Auditor de integridade de diretórios e releases em C++20 com Árvore de Merkle SHA-256, diff hierárquico e provas O(log N).",
+      descriptionEn: "Directory and release integrity auditor in C++20 using SHA-256 Merkle Trees, hierarchical diffs, and O(log N) inclusion proofs.",
       topics: ["cpp20", "merkle-tree", "integrity", "sha256", "security"]
     },
     {
@@ -140,6 +148,7 @@
       vercelReady: false,
       featured: false,
       description: "Ferramenta CLI multi-thread em C++20 para busca rápida em código-fonte com Boyer-Moore-Horspool, regex, contexto de linhas e saída JSON.",
+      descriptionEn: "Multithreaded CLI code-search tool in C++20 with Boyer-Moore-Horspool search, regex support, context lines, and JSON output.",
       topics: ["cpp", "cpp20", "cli", "multithreading", "search-engine", "systems-programming", "makefile"]
     },
     {
@@ -154,6 +163,7 @@
       vercelReady: false,
       featured: false,
       description: "Proxy HTTP local em Python puro que grava chamadas de API em cassetes sanitizados, reproduz offline e injeta falhas.",
+      descriptionEn: "Local HTTP proxy in pure Python that records API calls into sanitized cassettes, replays them offline, and injects faults.",
       topics: ["python", "http-proxy", "api-testing", "chaos-testing", "developer-tools"]
     },
     {
@@ -168,6 +178,7 @@
       vercelReady: false,
       featured: false,
       description: "Introspecção automática de bancos SQLite gerando auditoria de índices/schema, diagrama ER em Mermaid e SVG nativo.",
+      descriptionEn: "Automatic SQLite database introspection generating index/schema audits, Mermaid ER diagrams, and native SVG output.",
       topics: ["python", "sqlite", "erd", "database-tools", "documentation"]
     },
     {
@@ -182,6 +193,7 @@
       vercelReady: false,
       featured: false,
       description: "Auditor de arquitetura Python via AST que detecta ciclos de import (Tarjan), mede acoplamento Ca/Ce e valida regras de camadas.",
+      descriptionEn: "AST-based Python architecture auditor detecting import cycles (Tarjan SCC), measuring Ca/Ce coupling, and enforcing layer rules.",
       topics: ["python", "architecture", "static-analysis", "ast", "tarjan"]
     },
     {
@@ -196,6 +208,7 @@
       vercelReady: false,
       featured: false,
       description: "Validador de contratos .env em Python puro com checagem de tipos, entropia de segredos, drift e escaneamento de uso no código.",
+      descriptionEn: "Pure-Python .env contract validator with type checking, secret entropy scoring, drift detection, and source usage scanning.",
       topics: ["python", "dotenv", "configuration", "security", "cli-tool"]
     },
     {
@@ -210,6 +223,7 @@
       vercelReady: false,
       featured: false,
       description: "Linter de migrações SQL em Python puro que aponta operações destrutivas e faz dry-run sequencial real em SQLite in-memory.",
+      descriptionEn: "Pure-Python SQL migration linter flagging destructive statements and running sequential dry-runs on in-memory SQLite.",
       topics: ["python", "sql", "migrations", "linter", "database-safety"]
     },
     {
@@ -224,6 +238,7 @@
       vercelReady: false,
       featured: false,
       description: "Servidor mock local e validador de contratos OpenAPI 3.0 em Python puro gerando respostas tipadas e cobertura de rotas.",
+      descriptionEn: "Local mock server and OpenAPI 3.0 contract validator in pure Python producing typed responses and route coverage metrics.",
       topics: ["python", "openapi", "mock-server", "contract-testing", "api"]
     },
     {
@@ -238,6 +253,7 @@
       vercelReady: false,
       featured: false,
       description: "Gerador de CHANGELOG SemVer e analisador de churn/acoplamento temporal lendo histórico Git real via subprocess.",
+      descriptionEn: "SemVer CHANGELOG generator and churn/temporal-coupling analyzer inspecting real Git history via subprocess.",
       topics: ["python", "git", "semver", "changelog", "code-metrics"]
     },
     {
@@ -252,6 +268,7 @@
       vercelReady: false,
       featured: false,
       description: "CLI em Python 3 para auditoria de saúde de repositórios Git: métricas de código, atividade de commits, débito técnico e relatórios HTML/Markdown.",
+      descriptionEn: "Python 3 CLI for Git repository health audits: code metrics, commit cadence, technical debt signals, and HTML/Markdown reports.",
       topics: ["python", "cli", "devtools", "git-analytics", "code-quality", "devops", "reporting"]
     },
     {
@@ -266,6 +283,7 @@
       vercelReady: false,
       featured: false,
       description: "API REST completa de gerenciamento Kanban em Python 3 e SQLite (zero dependências) com autenticação, exportação CSV/JSON e dashboard web integrado.",
+      descriptionEn: "Full Kanban REST API in zero-dependency Python 3 and SQLite with authentication, CSV/JSON export, and an integrated web dashboard.",
       topics: ["python", "sqlite", "rest-api", "kanban", "backend", "web-app", "zero-dependencies"]
     },
     {
@@ -281,6 +299,7 @@
       vercelUrl: "https://regex-railroad-lab.vercel.app",
       featured: false,
       description: "Debugger offline de expressões regulares com parser próprio, diagrama railroad SVG, detector de ReDoS e suíte de testes.",
+      descriptionEn: "Offline regex debugger with a custom parser, SVG railroad diagrams, ReDoS backtracking detector, and test-case runner.",
       topics: ["javascript", "regex", "railroad-diagram", "svg", "developer-tools"]
     },
     {
@@ -296,6 +315,7 @@
       vercelUrl: "https://sql-explain-viz.vercel.app",
       featured: false,
       description: "Visualizador interativo em SVG de planos EXPLAIN (PostgreSQL JSON e SQLite) com diagnóstico de gargalos e comparação.",
+      descriptionEn: "Interactive SVG visualizer for EXPLAIN plans (PostgreSQL JSON and SQLite) with bottleneck diagnostics and plan comparison.",
       topics: ["javascript", "sql", "postgresql", "sqlite", "query-performance"]
     },
     {
@@ -311,6 +331,7 @@
       vercelUrl: "https://diff-merge-studio.vercel.app",
       featured: false,
       description: "Ferramenta offline de diff e merge 3-way no navegador com algoritmo Myers por linha e palavra e exportação de patch unificado.",
+      descriptionEn: "Offline browser-based diff and 3-way merge tool using line- and word-level Myers diff with unified patch export.",
       topics: ["javascript", "diff", "three-way-merge", "myers-diff", "developer-tools"]
     },
     {
@@ -326,6 +347,7 @@
       vercelUrl: "https://algoritmo-viz.vercel.app",
       featured: false,
       description: "Visualizador interativo de algoritmos clássicos de Pathfinding (A*, Dijkstra, BFS, DFS) e Ordenação em Canvas 2D com pseudocódigo sincronizado.",
+      descriptionEn: "Interactive visualizer for pathfinding (A*, Dijkstra, BFS, DFS) and sorting algorithms on Canvas 2D with synchronized pseudocode.",
       topics: ["javascript", "algorithms", "pathfinding", "sorting", "canvas-2d", "education"]
     },
     {
@@ -341,6 +363,8 @@
       vercelUrl: "https://racha-conta-web-zv18.vercel.app",
       featured: false,
       description: "Divisor de despesas de viagem, churrasco ou república que calcula o menor número possível de transferências PIX para quitar tudo.",
+      titleEn: "Bill Splitter",
+      descriptionEn: "Trip, barbecue, and shared-house expense splitter that computes the minimum number of PIX transfers to settle all balances.",
       topics: ["javascript", "expense-splitter", "graph-algorithm", "offline-first", "pt-br"]
     },
     {
@@ -356,6 +380,7 @@
       vercelUrl: "https://memo-cards-sm2-zv18.vercel.app",
       featured: false,
       description: "Flashcards 100% offline com algoritmo real de repetição espaçada SM-2, baralhos prontos e importação/exportação CSV.",
+      descriptionEn: "Offline flashcard app implementing the SM-2 spaced-repetition scheduler with built-in decks and CSV import/export.",
       topics: ["javascript", "flashcards", "spaced-repetition", "sm2", "study-tool"]
     },
     {
@@ -371,6 +396,8 @@
       vercelUrl: "https://cardapio-mercado-zv18.vercel.app",
       featured: false,
       description: "Planejador de cardápio semanal em PT-BR que consolida ingredientes repetidos e agrupa a lista de compras por corredor.",
+      titleEn: "Meal Plan & Groceries",
+      descriptionEn: "Weekly meal planner that consolidates duplicate ingredients and groups shopping lists by supermarket aisle.",
       topics: ["javascript", "meal-planner", "shopping-list", "offline-first", "pt-br"]
     },
     {
@@ -386,6 +413,8 @@
       vercelUrl: "https://curriculo-pronto-zv18.vercel.app",
       featured: false,
       description: "Criador de currículo limpo, legível por sistemas ATS e 100% privado no navegador com 3 modelos e exportação PDF via impressão.",
+      titleEn: "ATS Resume Builder",
+      descriptionEn: "Private browser-based ATS-friendly resume builder with 3 clean layouts and direct print-to-PDF export.",
       topics: ["javascript", "resume-builder", "ats-friendly", "print-css", "pt-br"]
     },
     {
@@ -401,6 +430,8 @@
       vercelUrl: "https://simula-sac-price.vercel.app",
       featured: false,
       description: "Comparador visual de financiamentos SAC vs Price em PT-BR com simulação de amortização extra e gráficos SVG de juros.",
+      titleEn: "SAC & Price Loan Simulator",
+      descriptionEn: "Visual comparator for SAC vs. Price loan amortization schedules with extra-payment simulation and SVG interest charts.",
       topics: ["javascript", "amortization", "sac-price", "svg-charts", "pt-br"]
     },
     {
@@ -416,6 +447,8 @@
       vercelUrl: "https://caderno-receitas-pro-zv18.vercel.app",
       featured: false,
       description: "Livro de receitas pessoal offline com escalonamento automático de porções em frações legíveis, modo cozinha e timers.",
+      titleEn: "Recipe Notebook",
+      descriptionEn: "Offline personal recipe book with automatic serving scaling in readable fractions, kitchen mode, and cooking timers.",
       topics: ["javascript", "recipes", "cooking-timer", "offline-first", "pt-br"]
     },
     {
@@ -431,6 +464,8 @@
       vercelUrl: "https://foco-som-ambiente-zv18.vercel.app",
       featured: false,
       description: "Estúdio offline de foco e estudo com mixer de sons ambientes sintetizados via Web Audio API (chuva, vento, ruído marrom).",
+      titleEn: "Focus & Ambient Audio",
+      descriptionEn: "Offline study and focus studio featuring a Web Audio API sound mixer synthesized locally (rain, wind, brown noise).",
       topics: ["javascript", "web-audio-api", "ambient-sound", "focus-timer", "pt-br"]
     },
     {
@@ -446,6 +481,8 @@
       vercelUrl: "https://casa-carro-alertas-zv18.vercel.app",
       featured: false,
       description: "Organizador offline de garantias, revisões do carro por km/data, vacinas de pets e manutenções da casa com exportação .ics.",
+      titleEn: "Home & Car Tracker",
+      descriptionEn: "Offline tracker for warranties, car maintenance by km/date, pet vaccinations, and home upkeep with .ics calendar export.",
       topics: ["javascript", "maintenance-tracker", "icalendar", "offline-first", "pt-br"]
     },
     {
@@ -461,6 +498,8 @@
       vercelUrl: "https://roteiro-viagem-zv18.vercel.app",
       featured: false,
       description: "Planejador offline de viagens em PT-BR com itinerário dia a dia, checklist de mala por clima, orçamento e guia imprimível.",
+      titleEn: "Travel Itinerary",
+      descriptionEn: "Offline trip planner with day-by-day itineraries, climate-based packing checklists, budgeting, and printable guides.",
       topics: ["javascript", "travel-planner", "packing-list", "offline-first", "pt-br"]
     },
     {
@@ -476,6 +515,8 @@
       vercelUrl: "https://estante-leitura-zv18.vercel.app",
       featured: false,
       description: "Rastreador visual de livros e meta anual de leitura 100% offline com estante SVG, ritmo de páginas, citações e calendário.",
+      titleEn: "Reading Shelf",
+      descriptionEn: "Offline book tracker and annual reading goal app with an SVG bookshelf, page-pace metrics, quotes, and calendar view.",
       topics: ["javascript", "reading-tracker", "bookshelf", "svg", "pt-br"]
     },
     {
@@ -491,6 +532,8 @@
       vercelUrl: "https://conversor-esperto.vercel.app",
       featured: false,
       description: "Conversor instantâneo offline em PT-BR com barra de busca natural para culinária por ingrediente, medidas, consumo e tamanhos.",
+      titleEn: "Smart Unit Converter",
+      descriptionEn: "Instant offline converter with natural-query search for ingredient cooking weights, measurements, fuel economy, and sizes.",
       topics: ["javascript", "unit-converter", "cooking-weights", "offline-first", "pt-br"]
     },
     {
@@ -506,6 +549,8 @@
       vercelUrl: "https://radar-assinaturas-zv18.vercel.app",
       featured: false,
       description: "Painel offline em PT-BR para enxergar o custo anual das suas assinaturas, simular cancelamentos e exportar alertas .ics.",
+      titleEn: "Subscription Radar",
+      descriptionEn: "Offline dashboard tracking annual subscription spend, cancellation savings simulations, and .ics renewal reminders.",
       topics: ["javascript", "subscriptions", "icalendar", "offline-first", "pt-br"]
     },
     {
@@ -521,6 +566,8 @@
       vercelUrl: "https://financas-pessoais-pwa-two.vercel.app",
       featured: false,
       description: "Gestor de finanças pessoais offline-first (PWA) com gráficos SVG interativos, controle de orçamento, metas e importação/exportação CSV/JSON.",
+      titleEn: "Personal Finance PWA",
+      descriptionEn: "Offline-first personal finance PWA with interactive SVG charts, budgeting, savings goals, and CSV/JSON import/export.",
       topics: ["javascript", "pwa", "personal-finance", "svg-charts", "frontend", "html-css", "github-pages"]
     },
     {
@@ -528,13 +575,15 @@
       title: "Spring Boot Web Starter",
       stack: "java",
       language: "Java",
-      category: "java-frontend",
+      category: "estudos",
+      study: true,
       audience: "developer",
       tier: "medium",
       githubPages: false,
       vercelReady: false,
       featured: false,
       description: "Projeto base em Java com Spring Boot para construção de APIs REST, rotas web, configuração Maven e boas práticas de camadas.",
+      descriptionEn: "Foundational Java + Spring Boot starter for REST APIs, web routing, Maven builds, and layered architecture practices.",
       topics: ["java", "spring-boot", "maven", "rest-api", "backend"]
     },
     {
@@ -542,13 +591,15 @@
       title: "TMDB Movie Search",
       stack: "web",
       language: "JavaScript",
-      category: "java-frontend",
+      category: "estudos",
+      study: true,
       audience: "public",
       tier: "low",
       githubPages: false,
       vercelReady: false,
       featured: false,
       description: "Aplicação front-end para busca e consulta de filmes integrada à API do TMDB com exibição de detalhes, avaliação e pôsteres.",
+      descriptionEn: "Front-end movie search application integrated with the TMDB API showing details, ratings, and poster cards.",
       topics: ["javascript", "html-css", "rest-api", "tmdb", "frontend"]
     },
     {
@@ -556,13 +607,16 @@
       title: "Front-end Projetos & Estudos",
       stack: "web",
       language: "HTML / CSS",
-      category: "java-frontend",
+      category: "estudos",
+      study: true,
       audience: "public",
       tier: "low",
       githubPages: false,
       vercelReady: false,
       featured: false,
       description: "Coleção de interfaces, layouts responsivos e exercícios práticos de HTML5, CSS3 e JavaScript puro.",
+      titleEn: "Front-end Studies",
+      descriptionEn: "Collection of responsive layouts, UI exercises, and foundational practice projects built with HTML5, CSS3, and vanilla JavaScript.",
       topics: ["html5", "css3", "javascript", "responsive-design", "frontend"]
     },
     {
@@ -570,13 +624,16 @@
       title: "Ficha de Anamnese Veterinária",
       stack: "web",
       language: "HTML / CSS",
-      category: "java-frontend",
+      category: "estudos",
+      study: true,
       audience: "public",
       tier: "low",
       githubPages: true,
       vercelReady: false,
       featured: false,
       description: "Formulário web estruturado para registro de anamnese clínica veterinária com histórico do paciente, sintomas e observações.",
+      titleEn: "Veterinary Intake Form",
+      descriptionEn: "Structured web intake form for recording clinical veterinary patient history, symptoms, and exam notes.",
       topics: ["html5", "css3", "javascript", "veterinary", "form", "pt-br"]
     },
     {
@@ -594,6 +651,9 @@
       license: "Apache-2.0",
       metric: "±0,0003° SPA · Ray-tracing 2.5D",
       description: "Simulador solar, térmico, de reflexo no monitor e luz de plantas (DLI) dentro do apartamento: astronomia NREL SPA, ray-tracing 2.5D com varanda/prédio vizinho e radiosidade difusa.",
+      titleEn: "Sun in the Apartment",
+      metricEn: "±0.0003° SPA · 2.5D Ray Tracing",
+      descriptionEn: "Indoor solar, thermal, monitor-glare, and plant-DLI simulator using NREL SPA astronomy, 2.5D ray tracing with balcony/neighbor occlusion, and diffuse radiosity.",
       topics: ["javascript", "solar-astronomy", "ray-tracing", "radiosity", "architecture", "offline-first"]
     },
     {
@@ -611,6 +671,9 @@
       license: "Apache-2.0",
       metric: "Corte 20 ms · ENF z=6,48",
       description: "Laboratório zero-upload de perícia física de mídia: detector de cortes em áudio via ENF 60 Hz + fase de Hilbert, JPEG Ghosts de Farid, DCT Benford e Copy-Move.",
+      titleEn: "Local Media Forensics",
+      metricEn: "20 ms Splice · ENF z=6.48",
+      descriptionEn: "Zero-upload physical media forensics lab: audio splice detection via 60 Hz ENF and Hilbert phase, Farid JPEG Ghosts, DCT Benford, and Copy-Move analysis.",
       topics: ["javascript", "digital-forensics", "enf-analysis", "jpeg-ghosts", "dsp", "offline-first"]
     },
     {
@@ -627,6 +690,8 @@
       license: "Apache-2.0",
       metric: "1080p em 10,6 ms · 9 passes VRAM",
       description: "Motor de upscaling temporal neural em C++20/Vulkan (SPIR-V nativo, zero dependências, ABI FSR 3.1.2) com pipelines DP4a, FP16 e FP32 em VRAM e suporte zero-copy a VkImage/VkBuffer.",
+      metricEn: "1080p in 10.6 ms · 9 VRAM Passes",
+      descriptionEn: "Zero-dependency C++20/Vulkan temporal neural upscaler (native SPIR-V, FSR 3.1.2 ABI) with DP4a, FP16, and FP32 VRAM pipelines and zero-copy VkImage/VkBuffer support.",
       topics: ["cpp20", "vulkan", "spirv", "graphics-programming", "neural-rendering", "upscaling"]
     },
     {
@@ -644,6 +709,8 @@
       license: "Apache-2.0",
       metric: "Hartley DLT · PDF 1.4 nativo",
       description: "Scanner SOTA de documentos no navegador (zero upload): Homografia Hartley DLT, proporção Zhang & He, Guided Filter O(N), Sauvola integral O(1), scrubber EXIF/GPS e PDF 1.4 multipágina.",
+      metricEn: "Hartley DLT · Native PDF 1.4",
+      descriptionEn: "Zero-upload browser document scanner: Hartley DLT homography, Zhang & He aspect recovery, O(N) Guided Filter, O(1) integral Sauvola, EXIF/GPS scrubber, and multi-page PDF 1.4.",
       topics: ["javascript", "computer-vision", "homography", "guided-filter", "pdf-generator", "offline-first"]
     },
     {
@@ -660,6 +727,8 @@
       license: "Apache-2.0",
       metric: "22,15 GB/s AVX2 · 149 µs p50",
       description: "Motor local de busca híbrida em C++20/AVX2 sem dependências: extratores nativos de PDF/DOCX/ODT/EPUB, StreamVByte AVX2 (22 GB/s), Block-Max WAND exato, SymSpell e UI HTTP em loopback.",
+      metricEn: "22.15 GB/s AVX2 · 149 µs p50",
+      descriptionEn: "Zero-dependency local hybrid search engine in C++20/AVX2 with native PDF/DOCX/ODT/EPUB extractors, StreamVByte AVX2 (22 GB/s), exact Block-Max WAND, SymSpell, and loopback HTTP UI.",
       topics: ["cpp20", "avx2", "search-engine", "block-max-wand", "streamvbyte", "information-retrieval"]
     },
     {
@@ -676,6 +745,8 @@
       license: "Apache-2.0",
       metric: "0,9195 Recall@10 · FWHT AVX2",
       description: "Busca vetorial em C++20 com Extended B-bit RaBitQ (SIGMOD 2025), rotação FWHT, IVF k-means++ e FastScan AVX2.",
+      metricEn: "0.9195 Recall@10 · FWHT AVX2",
+      descriptionEn: "Vector search engine in C++20 implementing Extended B-bit RaBitQ (SIGMOD 2025), FWHT rotation, k-means++ IVF, and AVX2 FastScan.",
       topics: ["cpp20", "rabitq", "hnsw", "vector-search", "avx2"]
     },
     {
@@ -692,6 +763,8 @@
       license: "Apache-2.0",
       metric: "TL1 AVX2 sem multiplicação",
       description: "Treinador STE QAT e motor de inferência ternária 1.58-bit em C++20 com SubLN, ReLU², I2_S e kernels AVX2 TL1 sem multiplicação.",
+      metricEn: "Multiplication-Free TL1 AVX2",
+      descriptionEn: "STE QAT trainer and 1.58-bit ternary inference engine in C++20 with SubLN, ReLU², I2_S packing, and multiplication-free AVX2 TL1 kernels.",
       topics: ["cpp20", "bitnet", "quantization", "inference-engine", "avx2"]
     },
     {
@@ -708,6 +781,8 @@
       license: "Apache-2.0",
       metric: "KATs NIST ACVP · X-Wing híbrido",
       description: "Criptografia pós-quântica NIST FIPS 203, RFC 7748 X25519 e híbrido IETF X-Wing validados em KATs oficiais, com cofre streaming MLKMV2.",
+      metricEn: "NIST ACVP KATs · Hybrid X-Wing",
+      descriptionEn: "Post-quantum cryptography implementing NIST FIPS 203 ML-KEM, RFC 7748 X25519, and hybrid IETF X-Wing verified against official KATs with streaming MLKMV2 vault.",
       topics: ["python", "post-quantum", "ml-kem", "fips-203", "x-wing"]
     },
     {
@@ -724,6 +799,8 @@
       featured: false,
       metric: "EuroSys 2025 · 3 peers DAG",
       description: "Estúdio interativo offline do algoritmo local-first Eg-walker (EuroSys 2025) com 3 peers, DAG causal SVG e fuzz de convergência.",
+      metricEn: "EuroSys 2025 · 3-Peer Causal DAG",
+      descriptionEn: "Offline interactive studio for the local-first Eg-walker algorithm (EuroSys 2025) featuring 3 simulated peers, causal DAG SVG, and convergence fuzzing.",
       topics: ["javascript", "eg-walker", "crdt", "local-first", "distributed-systems"]
     },
     {
@@ -740,6 +817,8 @@
       featured: false,
       metric: "Equality Saturation SVG",
       description: "Superotimizador de compilador interativo baseado em E-Graphs e Equality Saturation com visualizador SVG e modelo de custo.",
+      metricEn: "Equality Saturation SVG",
+      descriptionEn: "Interactive compiler superoptimizer built on E-Graphs and Equality Saturation with live SVG graph visualization and cost extraction.",
       topics: ["javascript", "e-graphs", "equality-saturation", "compilers", "svg"]
     },
     {
@@ -756,6 +835,8 @@
       license: "Apache-2.0",
       metric: "Hasse poset · Monte Carlo",
       description: "Caminho crítico contrafactual por poset de Hasse, Hedged Requests, Monte Carlo e contenção inter-traces em OTLP/Jaeger/Zipkin.",
+      metricEn: "Hasse Poset · Monte Carlo",
+      descriptionEn: "Counterfactual critical-path analysis via Hasse posets, hedged requests, Monte Carlo simulation, and cross-trace contention across OTLP/Jaeger/Zipkin.",
       topics: ["cpp20", "distributed-tracing", "critical-path", "ddsketch", "observability"]
     },
     {
@@ -772,6 +853,8 @@
       license: "Apache-2.0",
       metric: "Static DSG · reprodutor real",
       description: "Provador estático de anomalias de isolamento SQL (Write Skew, Lost Update, Phantom, Deadlock) via Static DSG e reprodutor concorrente.",
+      metricEn: "Static DSG · Live Reproducer",
+      descriptionEn: "Static prover for SQL isolation anomalies (Write Skew, Lost Update, Phantom, Deadlock) using Static DSG graphs and concurrent SQLite reproduction.",
       topics: ["python", "sql", "database-isolation", "static-analysis", "concurrency"]
     },
     {
@@ -789,6 +872,8 @@
       license: "Apache-2.0",
       metric: "Quadtree Merkle · ECDSA P-256",
       description: "Tarja seletiva criptograficamente verificável em PNG único com Salted Quadtree Merkle, ECDSA P-256 e re-tarjamento transitivo.",
+      metricEn: "Quadtree Merkle · ECDSA P-256",
+      descriptionEn: "Cryptographically verifiable selective redaction inside a single PNG using Salted Quadtree Merkle trees, ECDSA P-256 signatures, and transitive re-redaction.",
       topics: ["javascript", "merkle-tree", "web-crypto", "png", "privacy"]
     },
     {
@@ -805,6 +890,8 @@
       featured: false,
       metric: "YIN pitch · Formantes LPC F1–F3",
       description: "Laboratório vocal em tempo real no navegador com pitch YIN, Jitter/Shimmer/HNR, formantes LPC F1–F3 e trapézio vocálico PT-BR/EN.",
+      metricEn: "YIN Pitch · LPC F1–F3 Formants",
+      descriptionEn: "Real-time browser vocal acoustics lab with YIN pitch tracking, Jitter/Shimmer/HNR metrics, LPC F1–F3 formants, and PT-BR/EN vowel trapezoid.",
       topics: ["javascript", "web-audio-api", "dsp", "speech-analysis", "formants"]
     },
     {
@@ -822,6 +909,9 @@
       license: "Apache-2.0",
       metric: "SE(2) A* · NBR 9050 / ADA",
       description: "Planejador de manobra SE(2) para móveis em corredores com EDT exato, SAT, A* e auditoria de acessibilidade NBR 9050 / ADA.",
+      titleEn: "Does It Fit?",
+      metricEn: "SE(2) A* · NBR 9050 / ADA",
+      descriptionEn: "SE(2) furniture maneuver planner for tight corridors with exact EDT, SAT collision checks, A* search, and NBR 9050 / ADA accessibility auditing.",
       topics: ["javascript", "motion-planning", "se2", "accessibility", "nbr-9050"]
     },
     {
@@ -838,6 +928,9 @@
       featured: false,
       metric: "BYOK local · CSP estrita",
       description: "Estante física interativa de jogos (Steam, Epic e GOG) com lombadas proporcionais, roleta do backlog, manual do jogador e consultor offline ou Gemini BYOK.",
+      titleEn: "Game Shelf",
+      metricEn: "Local BYOK · Strict CSP",
+      descriptionEn: "Interactive physical game shelf (Steam, Epic, and GOG) with proportional spines, backlog roulette, player booklet modal, and offline or Gemini BYOK advisor.",
       topics: ["javascript", "game-library", "backlog", "byok", "vercel"]
     },
     {
@@ -854,6 +947,8 @@
       license: "Apache-2.0",
       metric: "DQN RL · TinyML PROGMEM ESP32",
       description: "Simulador 3D Three.js com agente DQN RL, exportador Sim-to-Real TinyML (PROGMEM, 0 heap) para ESP32 RoboCore Vespa, RoboARM 4-DOF e suíte E2E de 10 níveis.",
+      metricEn: "DQN RL · TinyML PROGMEM ESP32",
+      descriptionEn: "Three.js 3D simulator with a DQN RL agent, Sim-to-Real TinyML exporter (PROGMEM, 0 heap) for ESP32 RoboCore Vespa, 4-DOF RoboARM, and 10-level E2E suite.",
       topics: ["esp32", "tinyml", "robotics", "threejs", "reinforcement-learning", "arduino"]
     }
   ]);

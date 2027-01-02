@@ -164,7 +164,42 @@ def check_categories_valid() -> None:
     used = set(re.findall(r'category:\s*"([^"]+)"', catalog))
     invalid = used - declared
     assert not invalid, f"Categorias não declaradas: {sorted(invalid)}"
-    assert "todos" in declared, "Categoria 'todos' ausente"
+    assert "principais" in declared, "Categoria 'principais' ausente"
+    assert "estudos" in declared, "Categoria 'estudos' ausente"
+    assert "java-frontend" not in used, "Categoria legada 'java-frontend' ainda em uso"
+
+
+def check_bilingual_and_study_isolation() -> None:
+    catalog = read_text("js/catalog.js")
+    slugs = re.findall(r'slug:\s*"([^"]+)"', catalog)
+    desc_en = re.findall(r'descriptionEn:\s*"([^"]+)"', catalog)
+    assert len(desc_en) == len(slugs), f"Esperados {len(slugs)} descriptionEn, encontrados {len(desc_en)}"
+    assert all(d.strip() for d in desc_en), "descriptionEn vazio encontrado"
+    study_flags = len(re.findall(r'study:\s*true', catalog))
+    assert study_flags == 4, f"Esperados 4 projetos study: true, encontrados {study_flags}"
+    app = read_text("js/app.js")
+    assert '!normalizedQuery && !state.liveOnly && !state.apacheOnly && !state.stackFilter && project.study' in app, "Filtro de estudo ausente na aba principais"
+    html = read_text("index.html")
+    assert "Prontos p/ Vercel" not in html, "KPI interno 'Prontos p/ Vercel' ainda presente em index.html"
+
+
+def check_distinct_stack_palette() -> None:
+    catalog = read_text("js/catalog.js")
+    visuals = read_text("js/visuals.js")
+    langs = set(re.findall(r'language:\s*"([^"]+)"', catalog))
+    entries = {
+        m[0]: (m[1].lower(), m[2].lower())
+        for m in re.findall(
+            r'"([^"]+)":\s*\{\s*light:\s*"(#[0-9a-fA-F]{6})",\s*dark:\s*"(#[0-9a-fA-F]{6})"',
+            visuals,
+        )
+    }
+    missing = langs - set(entries.keys())
+    assert not missing, f"Linguagens sem cor explícita em STACK_PALETTE: {sorted(missing)}"
+    lights = [entries[k][0] for k in langs]
+    darks = [entries[k][1] for k in langs]
+    assert len(lights) == len(set(lights)), f"Cores duplicadas no tema claro: {lights}"
+    assert len(darks) == len(set(darks)), f"Cores duplicadas no tema escuro: {darks}"
 
 
 def check_dom_ids_match() -> None:
@@ -250,6 +285,8 @@ CHECKS = [
     ("Catálogo completo com >= 35 projetos únicos e manifest", check_catalog_completeness),
     ("Seção de destaques com exatamente 6 projetos", check_featured_count),
     ("Categorias usadas correspondem às declaradas", check_categories_valid),
+    ("Tradução EN completa e isolamento de estudos", check_bilingual_and_study_isolation),
+    ("Paleta de stack distinta para todas as linguagens", check_distinct_stack_palette),
     ("IDs de DOM em app.js existem em index.html", check_dom_ids_match),
     ("Balanceamento sintático em CSS e JS", check_syntax_balance),
     ("Bases de URL GitHub/Pages válidas para C12V", check_github_and_pages_bases),

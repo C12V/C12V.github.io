@@ -1,6 +1,22 @@
 (function () {
   "use strict";
 
+  const STACK_PALETTE = Object.freeze({
+    "JavaScript": { light: "#b45309", dark: "#e08a47", cls: "sw-js" },
+    "C++20": { light: "#1d4ed8", dark: "#60a5fa", cls: "sw-cpp" },
+    "Python": { light: "#15803d", dark: "#4ade80", cls: "sw-py" },
+    "HTML / CSS": { light: "#9d174d", dark: "#f472b6", cls: "sw-html" },
+    "Java": { light: "#6d28d9", dark: "#a78bfa", cls: "sw-java" },
+    "C++ / JS": { light: "#0f766e", dark: "#2dd4bf", cls: "sw-cppjs" }
+  });
+
+  const STACK_FALLBACK = Object.freeze({ light: "#475569", dark: "#94a3b8", cls: "sw-other" });
+
+  function getStackStyle(langKey, isDark) {
+    const entry = STACK_PALETTE[langKey] || STACK_FALLBACK;
+    return { color: isDark ? entry.dark : entry.light, cls: entry.cls };
+  }
+
   function readPalette() {
     const cs = window.getComputedStyle(document.documentElement);
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -480,6 +496,7 @@
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const st = {
       mode: "sol",
+      lang: opts.initialLang === "en" ? "en" : "pt",
       pointerX: -1,
       pointerY: -1,
       hovering: false,
@@ -490,31 +507,35 @@
 
     const META = {
       sol: {
-        primaryLabel: "Abrir Sol no Apê ↗",
+        primaryLabel: { pt: "Abrir Sol no Apê ↗", en: "Open Live App ↗" },
         primaryHref: "https://sol-no-ape.vercel.app",
-        secondaryLabel: "Código ↗",
+        secondaryLabel: { pt: "Código ↗", en: "Source ↗" },
         secondaryHref: "https://github.com/C12V/sol-no-ape"
       },
       enf: {
-        primaryLabel: "Abrir Perícia Local ↗",
+        primaryLabel: { pt: "Abrir Perícia Local ↗", en: "Open Forensics Lab ↗" },
         primaryHref: "https://pericia-midia-local.vercel.app",
-        secondaryLabel: "Código ↗",
+        secondaryLabel: { pt: "Código ↗", en: "Source ↗" },
         secondaryHref: "https://github.com/C12V/pericia-midia-local"
       },
       perf: {
-        primaryLabel: "Vulkan Upscaler ↗",
+        primaryLabel: { pt: "Vulkan Upscaler ↗", en: "Vulkan Upscaler ↗" },
         primaryHref: "https://github.com/C12V/ffx-vulkan-neural-upscaler",
-        secondaryLabel: "Faro Search ↗",
+        secondaryLabel: { pt: "Faro Search ↗", en: "Faro Search ↗" },
         secondaryHref: "https://github.com/C12V/faro-search"
       }
     };
 
+    function fmtNum(str) {
+      return st.lang === "en" ? str : str.replace(".", ",");
+    }
+
     function updateLinks() {
       const m = META[st.mode];
       primaryLink.href = m.primaryHref;
-      primaryLink.textContent = m.primaryLabel;
+      primaryLink.textContent = m.primaryLabel[st.lang];
       secondaryLink.href = m.secondaryHref;
-      secondaryLink.textContent = m.secondaryLabel;
+      secondaryLink.textContent = m.secondaryLabel[st.lang];
     }
 
     function drawSol(ctx, w, h, p, tNorm) {
@@ -608,13 +629,14 @@
       ctx.font = "bold 9.5px ui-monospace, monospace";
       ctx.textAlign = "center";
       ctx.fillText("N", cx, cy - cr - 6);
-      ctx.fillText("MOVA O CURSOR", rx + rw * 0.5, ry + rh + 16);
+      ctx.fillText(st.lang === "en" ? "MOVE CURSOR" : "MOVA O CURSOR", rx + rw * 0.5, ry + rh + 16);
 
       const hh = Math.floor(hour);
       const mm = Math.round((hour - hh) * 60);
       const mmStr = mm === 60 ? "00" : String(mm).padStart(2, "0");
       const hhStr = String(mm === 60 ? hh + 1 : hh).padStart(2, "0");
-      readoutEl.textContent = hhStr + "h" + mmStr + " · Alt " + Math.round(altDeg) + "° · Az " + azDeg + "° · DLI " + dli.replace(".", ",");
+      const timeStr = st.lang === "en" ? (hhStr + ":" + mmStr) : (hhStr + "h" + mmStr);
+      readoutEl.textContent = timeStr + " · Alt " + Math.round(altDeg) + "° · Az " + azDeg + "° · DLI " + fmtNum(dli);
     }
 
     function drawEnf(ctx, w, h, p, drift) {
@@ -688,23 +710,24 @@
       ctx.fillStyle = p.crimson;
       ctx.font = "bold 9.5px ui-monospace, monospace";
       ctx.textAlign = "right";
-      ctx.fillText("CORTE 2,42 s", padX + cutNorm * plotW - 6, 24);
+      ctx.fillText(st.lang === "en" ? "SPLICE 2.42 s" : "CORTE 2,42 s", padX + cutNorm * plotW - 6, 24);
       ctx.fillStyle = p.faint;
       ctx.textAlign = "left";
-      ctx.fillText("SINAL ENF 60 Hz · FASE DE HILBERT", padX, h - 9);
+      ctx.fillText(st.lang === "en" ? "60 Hz ENF SIGNAL · HILBERT PHASE" : "SINAL ENF 60 Hz · FASE DE HILBERT", padX, h - 9);
 
-      readoutEl.textContent = "t = " + sec.replace(".", ",") + " s · Δφ " + dphi.toFixed(2).replace(".", ",") + " rad · z = " + zScore.replace(".", ",");
+      readoutEl.textContent = "t = " + fmtNum(sec) + " s · Δφ " + fmtNum(dphi.toFixed(2)) + " rad · z = " + fmtNum(zScore);
     }
 
     function drawPerf(ctx, w, h, p) {
       drawGrid(ctx, w, h, 22, p.grid);
+      const isEn = st.lang === "en";
       const rows = [
-        { label: "DP4a 720p (Vulkan)", val: 4.8, max: 42, unit: "4,8 ms", accent: true },
-        { label: "DP4a 1080p (Vulkan)", val: 10.6, max: 42, unit: "10,6 ms", accent: true },
-        { label: "FP16 1080p (Vulkan)", val: 18.4, max: 42, unit: "18,4 ms", accent: false },
-        { label: "FP32 1080p (ref.)", val: 41.2, max: 42, unit: "41,2 ms", accent: false },
-        { label: "StreamVByte AVX2", val: 22.15, max: 24, unit: "22,15 GB/s", accent: true },
-        { label: "Escalar (14,31× mais lento)", val: 1.55, max: 24, unit: "1,55 GB/s", accent: false }
+        { label: "DP4a 720p (Vulkan)", val: 4.8, max: 42, unit: fmtNum("4.8") + " ms", accent: true },
+        { label: "DP4a 1080p (Vulkan)", val: 10.6, max: 42, unit: fmtNum("10.6") + " ms", accent: true },
+        { label: "FP16 1080p (Vulkan)", val: 18.4, max: 42, unit: fmtNum("18.4") + " ms", accent: false },
+        { label: "FP32 1080p (ref.)", val: 41.2, max: 42, unit: fmtNum("41.2") + " ms", accent: false },
+        { label: "StreamVByte AVX2", val: 22.15, max: 24, unit: fmtNum("22.15") + " GB/s", accent: true },
+        { label: isEn ? "Scalar (14.31× slower)" : "Escalar (14,31× mais lento)", val: 1.55, max: 24, unit: fmtNum("1.55") + " GB/s", accent: false }
       ];
 
       const labelW = Math.min(182, w * 0.44);
@@ -753,7 +776,7 @@
         const item = rows[hovered];
         readoutEl.textContent = item.label + " → " + item.unit;
       } else {
-        readoutEl.textContent = "9 passes VRAM · 14,31× throughput AVX2";
+        readoutEl.textContent = isEn ? "9 VRAM passes · 14.31× AVX2 throughput" : "9 passes VRAM · 14,31× throughput AVX2";
       }
     }
 
@@ -821,7 +844,12 @@
     st.raf = window.requestAnimationFrame(render);
 
     return {
-      refresh: redrawOnce
+      refresh: redrawOnce,
+      setLang: function (nextLang) {
+        st.lang = nextLang === "en" ? "en" : "pt";
+        updateLinks();
+        redrawOnce();
+      }
     };
   }
 
@@ -836,7 +864,30 @@
       const h = sized.h;
       const p = readPalette();
       const total = segments.reduce(function (acc, s) { return acc + s.count; }, 0) || 1;
-      const tones = [p.accent, p.ink, p.slate, p.muted, p.faint];
+      const gap = 2;
+      const availW = Math.max(segments.length * 14, w - gap * Math.max(0, segments.length - 1));
+      const minW = Math.min(18, Math.floor(availW / Math.max(1, segments.length)));
+
+      // Reserve minimum visible clickable width for single-repo stacks, scaling larger bars proportionally.
+      const widths = new Array(segments.length);
+      let fixedSum = 0;
+      let flexTotal = 0;
+      for (let i = 0; i < segments.length; i++) {
+        const raw = (segments[i].count / total) * availW;
+        if (raw < minW) {
+          widths[i] = minW;
+          fixedSum += minW;
+        } else {
+          widths[i] = -1;
+          flexTotal += segments[i].count;
+        }
+      }
+      const remW = Math.max(0, availW - fixedSum);
+      for (let i = 0; i < segments.length; i++) {
+        if (widths[i] < 0) {
+          widths[i] = flexTotal > 0 ? (segments[i].count / flexTotal) * remW : 0;
+        }
+      }
 
       ctx.fillStyle = p.paperAlt;
       ctx.fillRect(0, 0, w, h);
@@ -844,13 +895,14 @@
       let x = 0;
       for (let i = 0; i < segments.length; i++) {
         const seg = segments[i];
-        const segW = i === segments.length - 1 ? w - x : (seg.count / total) * w;
+        const segW = i === segments.length - 1 ? Math.max(0, w - x) : widths[i];
         seg._x0 = x;
         seg._x1 = x + segW;
-        ctx.fillStyle = tones[i % tones.length];
-        ctx.globalAlpha = (activeKey && activeKey !== seg.key) ? 0.30 : (hoveredIdx === i ? 0.85 : 1);
-        ctx.fillRect(x, 0, Math.max(0, segW - (i < segments.length - 1 ? 2 : 0)), h);
-        x += segW;
+        const stInfo = getStackStyle(seg.key, p.isDark);
+        ctx.fillStyle = stInfo.color;
+        ctx.globalAlpha = (activeKey && activeKey !== seg.key) ? 0.25 : (hoveredIdx === i ? 0.85 : 1);
+        ctx.fillRect(x, 0, Math.max(0, segW), h);
+        x += segW + gap;
       }
       ctx.globalAlpha = 1;
     }
@@ -898,6 +950,8 @@
   }
 
   window.PORTFOLIO_VISUALS = Object.freeze({
+    STACK_PALETTE: STACK_PALETTE,
+    getStackStyle: getStackStyle,
     drawCardDiagram: drawCardDiagram,
     createHeroWorkbench: createHeroWorkbench,
     createStackBar: createStackBar
